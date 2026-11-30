@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="Style.css">
+    <script type="importmap">
+    {
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@v0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.185.1/examples/jsm/"
+        }
+    }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="case-file.css">
+    <title>Christopher Labra's Portfolio</title>
+</head>
+<body>
+
+    <main id="office-app" hidden>
+        <div id="office-canvas"></div>
+
+        <div id="office-interface">
+            <div id="office-panel" hidden>
+                <button id="close-office-panel">Close</button>
+                <div id="office-panel-content"></div>
+            </div>
+        </div>
+    </main>
+    <!-- =========================================
+     NOIR INTRO
+     ========================================= -->
+
+<div id="noir-intro" class="noir-intro" aria-label="Portfolio introduction">
+
+    <!-- Background darkness -->
+    <div class="noir-intro__blackout"></div>
+
+    <!-- Subtle film/grain effect -->
+    <div class="noir-intro__grain" aria-hidden="true"></div>
+
+    <!-- Main cinematic content -->
+    <main class="noir-intro__content">
+
+        <p
+            id="intro-case"
+            class="intro-line intro-case"
+            aria-live="polite"
+        ></p>
+
+        <div id="intro-details" class="intro-details">
+
+            <p id="intro-subject" class="intro-detail"></p>
+
+            <p id="intro-status" class="intro-detail"></p>
+
+        </div>
+
+        <p
+            id="intro-tagline"
+            class="intro-tagline"
+        >
+            FACE THE FEAR, BUILD THE FUTURE
+        </p>
+
+        <button
+            id="intro-enter"
+            class="intro-enter"
+            type="button"
+        >
+            BEGIN INVESTIGATION
+        </button>
+
+    </main>
+
+    <!-- Small audio control -->
+    <button
+        id="intro-audio-toggle"
+        class="intro-audio-toggle"
+        type="button"
+        aria-label="Mute background music"
+        aria-pressed="false"
+    >
+        AUDIO: ON
+    </button>
+
+    <!-- Allows visitors to bypass the cinematic sequence -->
+    <button
+        id="intro-skip"
+        class="intro-skip"
+        type="button"
+    >
+        SKIP INTRO
+    </button>
+
+    <!--
+        BACKGROUND MUSIC
+
+        Put your music file at:
+
+        audio/noir-theme.mp3
+
+        The browser will not begin playing this until
+        the visitor interacts with the page.
+    -->
+    <audio
+        id="noir-music"
+        loop
+        preload="auto"
+    >
+        <source
+            src="audio/On The Case.wav"
+            type="audio/mpeg"
+        >
+    </audio>
+    
+
+
+
+    
+</div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+
+    <label for="nav-toggle" class="menu-toggle" aria-label="Toggle navigation">
+        <span>---</span>
+        <span>---</span>
+        <span>---</span>
+    </label>
+
+    <label for="nav-toggle" class="nav-overlay" aria-label="Close navigation"></label>
+
+    <section id="Header">
+        <div class="nav">
+            <a href="#About">About</a>
+            <a href="#Skills">Skills</a>
+            <a href="#Projects">Projects</a>
+            <a href="#Experience">Experience</a>
+            <a href="#Contact">Contact</a>
+        </div>
+    </section>
+
+    <script>
+        const navToggle = document.getElementById("nav-toggle");
+        document.querySelectorAll("#Header .nav a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navToggle.checked = false;
+            });
+        });
+    </script>
+
+    <section class="home">
+        <div class="intro">
+            <h3>Hello my name is Christopher Labra</h3>
+            <h1>I am a Software Developer</h1>
+            <p>FACE THE FEAR, BUILD THE FUTURE</p>
+            <!-- <img src="Images/Screenshot 2026-09-08 135747.png" alt=""> -->
+            <div class="image-container">
+                <img class="profile-image" src="Images/Proffesional Photo.jpg" alt="">
+            </div>
+        </div>
+    </section>
+    <section class="about-me" id="About">
+        <article class="about-card">
+            <h1>Who am I</h1>
+            <p>
+                My name is Christopher Labra. I am a full-stack software developer focused on the backend of programs and applications.
+                I grew up in Bruce, Mississippi, where I graduated from Bruce High school.
+                Upon graduating, I went to Base Camp Coding Academy, where I learned 9 coding languages/frameworks all within the span of 11 months.
+            </p>
+        </article>
+        <article class="about-card">
+            <h1>Interests</h1>
+            <p>
+                My interests are geared towards using modularity to make systems not only secure and easily repairable, but also extremely scalable.
+                Another interest of mine is learning new things so that I can deliver the greatest amount of impact with the least amount of effort.
+            </p>
+        </article>
+        <article class="about-card">
+            <h1>Mission</h1>
+            <p>
+                My mission is to face the fear that new technological advancements generate, so I may use them to build the future.
+            </p>
+        </article>
+    </section>
+    <section id="Skills">
+        <h1 class="section-title">Skills</h1>
+        <div id="icosahedron-render" aria-label="Interactive 3D icosahedron"></div>
+        <script type="module">
+            import * as THREE from "three";
+            import { CSS2DRenderer }
+                from "three/addons/renderers/CSS2DRenderer.js";
+            import {
+                createPortfolioIcosahedron
+            } from "./js/portfolio-icosehadron.js";
+
+            const container = document.getElementById("icosahedron-render");
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            const labelRenderer = new CSS2DRenderer();
+            const portfolioDisplay = createPortfolioIcosahedron({
+                scale: 1,
+                iconPath: "Images/Icons/",
+                labelClass: "skill-icon"
+            });
+
+            const icosahedron = portfolioDisplay.group;
+
+            scene.add(icosahedron);
+
+            // scene.add(icosahedron);
+            camera.position.z = 40;
+            container.appendChild(renderer.domElement);
+            labelRenderer.setSize(container.clientWidth, container.clientHeight);
+            labelRenderer.domElement.className = "skill-labels";
+            container.appendChild(labelRenderer.domElement);
+
+            let dragging = false;
+            let previousX = 0;
+            let previousY = 0;
+            let velocityX = 0;
+            let velocityY = 0;
+
+            container.addEventListener("pointerdown", (event) => {
+                event.preventDefault();
+                dragging = true;
+                previousX = event.clientX;
+                previousY = event.clientY;
+                container.setPointerCapture(event.pointerId);
+            });
+
+            container.addEventListener("pointermove", (event) => {
+                if (!dragging) return;
+                event.preventDefault();
+                const movementX = event.clientX - previousX;
+                const movementY = event.clientY - previousY;
+                velocityY = movementX * 0.008;
+                velocityX = movementY * 0.008;
+                icosahedron.rotation.y += velocityY;
+                icosahedron.rotation.x += velocityX;
+                previousX = event.clientX;
+                previousY = event.clientY;
+            });
+
+            container.addEventListener("pointerup", () => { dragging = false; });
+            container.addEventListener("pointercancel", () => { dragging = false; });
+
+            function resize() {
+                const { width, height } = container.getBoundingClientRect();
+                renderer.setSize(width, height);
+                labelRenderer.setSize(width, height);
+                // const objectScale = Math.max(0.58, Math.min(1, width / 900));
+                // objectModel.scale.setScalar(objectScale);
+                // icosahedron.children.forEach((child) => {
+                //     if (child instanceof CSS2DObject) {
+                //         child.position.copy(child.userData.basePosition).multiplyScalar(objectScale);
+                //     }
+                // });
+                const objectScale = Math.max(
+                    0.58,
+                    Math.min(1, width / 900)
+                );
+
+                portfolioDisplay.setScale(objectScale);
+
+                // Scale the icons and vertical row spacing for the available screen size.
+                const responsiveIconSize = width < 600
+                    ? 18
+                    : width < 900
+                        ? 26
+                        : 32;
+
+                const responsiveRowSpacing = width < 600
+                    ? 6
+                    : width < 900
+                        ? 7
+                        : 8;
+
+                const responsiveRadius = Math.max(
+                    10,
+                    Math.min(16, width / 55)
+                );
+
+                portfolioDisplay.setLayout({
+                    iconSize: responsiveIconSize,
+                    spacing: responsiveRowSpacing,
+                    radius: responsiveRadius,
+                    zOffset: 1.5
+                });
+
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                if (!dragging) {
+                    icosahedron.rotation.x += velocityX + 0.0001;
+                    icosahedron.rotation.y += velocityY + 0.003;
+                    velocityX *= 0.96;
+                    velocityY *= 0.96;
+                }
+                portfolioDisplay.updateLabels(camera);
+                renderer.render(scene, camera);
+                labelRenderer.render(scene, camera);
+            }
+
+            resize();
+            window.addEventListener("resize", resize);
+            animate();
+        </script>
+    </section>
+    <section class="Skills-description">
+        <h1 class="section-title">Skill-descriptions</h1>
+        <div class="projects-grid">
+            <article class="project-card">
+                <img class="skill-desc-image" src="Images/Icons/Python.png" alt="">
+                <h1>Python</h1>
+                <h2>Projects:</h2>
+                <ul>
+                    <li>Delvin in the Dungeon</li>
+                    <li>Website-uptime-monitor</li>
+                    <li>Smart file organizer</li>
+                    <li>SQL Expense Tracker</li>
+                    <li>Limbus Company Fangame</li>
+                </ul>
+                <h2>Libraries learned/experienced with:</h2>
+                <ul>
+                    <li>Pygame</li>
+                    <li>Pickle</li>
+                    <li>DJango</li>
+                </ul>
+            </article>
+            <article class="project-card">
+                <img class="skill-desc-image" src="Images/Icons/JavaScript.png" alt="">
+                <h1>JavaScript</h1>
+                <h2>Projects:</h2>
+                <ul>
+                    <li>Haunted Corp</li>
+                </ul>
+                <h2>Libraries learned/experienced with:</h2>
+                <ul>
+                    <li>React</li>
+                    <li>Prisma</li>
+                    <li>Express</li>
+                </ul>
+            </article>
+            <article class="project-card">
+                <img class="skill-desc-image" src="Images/Icons/HTML.webp" alt="">
+                <h1>HTML</h1>
+                <h2>Projects:</h2>
+                <ul>
+                    <li>Haunted Corp</li>
+                </ul>
+                <h2>Libraries learned/experienced with:</h2>
+                <ul>
+                    <li>Bootstrap</li>
+                </ul>
+            </article>
+            <article class="project-card">
+                <img class="skill-desc-image" src="Images/Icons/CSS.png" alt="">
+                <h1>CSS</h1>
+                <h2>Projects:</h2>
+                <ul>
+                    <li>Haunted Corp</li>
+                </ul>
+                <h2>Libraries learned/experienced with:</h2>
+                <ul>
+                    <li>Bootstrap</li>
+                </ul>
+            </article>
+            <article class="project-card">
+                <img class="skill-desc-image" src="Images/Icons/SQL.png" alt="">
+                <h1>SQL</h1>
+                <h2>Projects:</h2>
+                <ul>
+                    <li>Haunted Corp</li>
+                    <li>SQL Expense tracker</li>
+                </ul>
+            </article>
+            <article class="project-card">
+                <img class="skill-desc-image" src="Images/Icons/PostgreSQL.png" alt="">
+                <h1>PostgreSQL</h1>
+                <h2>Projects:</h2>
+                <ul>
+                    <li>Haunted Corp</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+    <section id="Projects">
+        <h1 class="section-title">Projects</h1>
+        <div class="projects-grid">
+            <article class="project-card">
+                <img src="Images/Project_images/File.png" alt="">
+                <h1>Smart File Organizer</h1>
+                <p>
+                    One of my very first Python projects that I did on my own. 
+                    It's a simple file organizer that you direct into a folder where it then reads the type of every file and creates folders to put them in based on their types.
+                </p>
+                <h2>Languages/Technologies used</h2>
+                <ul>
+                    <li>Python</li>
+                </ul>
+                <p><a target="_blank" href="https://github.com/manofgame430/Smart-Organizer">Github link</a></p>
+            </article>
+            <article class="project-card">
+                <img src="Images/Project_images/Website.png" alt="">
+                <h1>Website Uptime Monitor</h1>
+                <p>
+                    This Python program was made shortly after I had completed the file organizer.
+                    Its functionality is very simple. 
+                    All you have to do is give it the URL of the websites you want to monitor and then run the program.
+                    It will then periodically check on those websites in the background and alert you via an alarm sound from your computer if any of the websites are down.
+                </p>
+                <h2>Languages/Technologies used</h2>
+                <ul>
+                    <li>Python</li>
+                </ul>
+                <p><a target="_blank" href="https://github.com/manofgame430/Website-monitor">Github link</a></p>
+            </article>
+            <article class="project-card">
+                <img src="Images/Project_images/Expense.png" alt="">
+                <h1>SQL Expense Tracker</h1>
+                <p>
+                    This was one of my first attempts at making software that could technically be considered professional.
+                    I made an Expense tracker with SQL being my database language of choice.
+                    It can do all the standard database stuff like inputting dates, descriptions, costs, name, and also viewing your data.
+                </p>
+                <h2>Languages/Technologies used</h2>
+                <ul>
+                    <li>Python</li>
+                    <li>SQL</li>
+                </ul>
+                <p><a target="_blank" href="https://github.com/manofgame430/Finance-tracker">Github link</a></p>
+            </article>
+            <article class="project-card">
+                <video autoplay muted src="Videos/Limbus Code Showcase.mp4"></video>
+                <h1>Limbus Company Fangame (Python)</h1>
+                <p>
+                    This is a recreation of the combat system of my favorite video game. 
+                    The main gimmick of the combat system was clashing, where characters would flip a certain number of coins, based on whatever skill they had equipped. 
+                    Each time a coin flipped heads, they dealt extra damage at the end of the clash.
+                    Whoever had the highest damage at the end of the turn would then deal that damage while the loser did not get to deal any damage. 
+                    It also features a character select screen, allowing you to choose from ten different characters, each with their own unique stats and skills, with some even having status effects they can inflict. 
+                    The reason for that brief explanation was so that I could convey how much thought and work had to go into making this project, as it is still my longest running project to date.
+                </p>
+                <h2>Languages/Technologies used</h2>
+                <ul>
+                    <li>Python</li>
+                </ul>
+                <p><a target="_blank" href="https://github.com/manofgame430/Limbus-fangame">Github link</a></p>
+            </article>
+            <article class="project-card">
+                <img src="Images/Project_images/Haunted Corp.png" alt="">
+                <h1>Haunted Corp</h1>
+                <p>
+                    Haunted Corp is a recreation of a sort of Sasslytics software that is in the style of a huanted house ran by actual monsters.
+                    This was my very first project that can be considered as it has both a frontend and a backend that generate and store data for it to be displayed.
+                </p>
+                <h2>Languages/Libraries/Technologies used</h2>
+                <ul>
+                    <li>Python</li>
+                    <li>SQL</li>
+                    <li>Prisma</li>
+                    <li>Express</li>
+                    <li>PostgreSQL</li>
+                    <li>ChatGPT</li>
+                    <li>Github Copilot</li>
+                    <li>Git</li>
+                </ul>
+                <p><a target="_blank" href="https://github.com/manofgame430/D.E.A.D-Inc">Github link</a></p>
+            </article>
+            <article class="project-card">
+                <img src="Images/Project_images/Delvin in the Dungeon.jpg" alt="">
+                <h1>Delvin in the Dungeon</h1>
+                <p>
+                    My very first Unit Project that I did during my time at Base Camp Coding Academy.
+                    It is a Python text-based dungeon crawler with an attack system that takes into account stats and your equipped weapon in order to determine your chance to hit.
+                    The game features 5 unique enemies and a boss enemy that can do special moves that increase his stats.
+                    The navigation uses a graph data system to determine where the player is and if they have visited the room before.
+                    It also includes a saving and loading system that allows you to save your game along with using the pygame module to add music and sound effects to the game.
+                </p>
+                <h2>Languages/Technologies used</h2>
+                <ul>
+                    <li>Python</li>
+                    <li>Pygame module (community version)</li>
+                    <li>Git</li>
+                </ul>
+                <p><a target="_blank" href="https://github.com/manofgame430/Delvin-in-dungeon">Github link</a></p>
+            </article>
+        </div>
+    </section>
+    <section id="Experience">
+        <h1 class="section-title">Experience</h1>
+        <div class="experience-grid">
+        <article>
+            <img src="Images/TSACopy.jpg" alt="">
+            <h1>Webb's Engineering (2021-2025)</h1>
+            <p>
+                Webb's Engineering was the engineering course in my local career and technical center. 
+                During my time there, I was given free rein to explore my interests, which is how I began my experience in programming. 
+                I went on to focus myself on how various video game mechanics worked and the code behind them. 
+                I even attempted some competitions and game jams in the downtime between completing lessons on coding or certification courses like CS50.
+                While there, I made my first major accomplishment, that being that I participated in the TSA (Technology Student Association) Coding competition and advanced all the way to the State TSA conference placing 3rd overall in that conference.
+            </p>
+        </article>
+        <article>
+            <img src="Images/Base Camp.jpg" alt="">
+            <h1>Base Camp Coding Academy (2025-present)</h1>
+            <p>
+                Base Camp Coding Academy is a Scholarship program that seeks to emulate a working environment as closely as possible while teaching 9 coding languages and frameworks in 11 months, at the end of which students are made to make a product for an actual client.
+                During my time there, I learned and made professional grade projects with Python, SQL, HTML, CSS, JavaScript, React, Django, Java, Spring, and Git.
+                I also learned and gained experience with interviews and workplace professionalism and expectations.
+                While there, I also familiarized myself with AI agents and coding assistants and how they can and should be used. 
+            </p>
+        </article>
+        </div>
+    </section>
+    <section id="Contact">
+        <div class="contact-links">
+            <p>Linkedin: <a href="https://www.linkedin.com/in/christopher-labra" target="_blank">@christopher-labra</a></p>
+            <p>Email: <a href="mailto:Christopherlabra2@gmail.com">Christopherlabra2@gmail.com</a></p>
+            <p>Github: <a href="https://github.com/manofgame430" target="_blank">@manofgame430</a></p>
+            <p>Resume: <a href="https://docs.google.com/document/d/1mJCpuXWB0qckvdNbEp8fFCM421SO9Yl3FPaNTXZjlGk/edit?tab=t.0" target="_blank">Christopher Labra Resume</a></p>
+        </div>
+    </section>
+    <script src="js/intro.js" defer></script>
+    <script>
+        const caseFileButton = document.getElementById("intro-enter");
+
+        const addOfficeButton = () => {
+            if (document.getElementById("intro-office")) {
+                return;
+            }
+
+            const officeButton = document.createElement("button");
+            officeButton.id = "intro-office";
+            officeButton.className = "intro-enter is-visible";
+            officeButton.type = "button";
+            officeButton.textContent = "ENTER 3D OFFICE";
+            officeButton.addEventListener("click", () => {
+                const music = document.getElementById("noir-music");
+                sessionStorage.setItem("officeMusicPlaying", String(!music.paused));
+                sessionStorage.setItem("officeMusicTime", String(music.currentTime));
+                window.location.href = "office_test.html";
+            });
+            caseFileButton.parentNode.appendChild(officeButton);
+        };
+
+        new MutationObserver(() => {
+            if (caseFileButton.textContent.trim() === "ENTER CASE FILE") {
+                addOfficeButton();
+            }
+        }).observe(caseFileButton, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+    </script>
+    <script src="case-file.js" defer></script>
+</body>

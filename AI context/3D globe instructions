@@ -1,0 +1,379 @@
+The core of the 3D globe is powered by Three.js, a JavaScript library that makes it much easier to work with WebGL. WebGL itself is a browser API that allows for hardware-accelerated 3D graphics rendering directly in the browser, without needing plugins.
+
+Here's a breakdown of the process:
+
+1.Setting up the Scene: I started by creating a basic Three.js scene. This involves:
+A <Scene> object: This is where all the objects, lights, and cameras will be placed.
+
+A <Camera>: I used a <PerspectiveCamera> to simulate how a human eye sees the world, defining its field of view, aspect ratio, and near/far clipping planes.
+
+A <Renderer>: The <WebGLRenderer> is responsible for drawing the scene from the camera's perspective onto an HTML <canvas> element.
+
+2.Creating the Globe Geometry:
+I used a <SphereGeometry> to create the basic shape of the globe. I could specify the number of segments for width and height to control its smoothness.
+For the texture, I applied an image of the Earth (a texture map) to the sphere's surface using a <MeshBasicMaterial> or <MeshStandardMaterial>. This gives it the realistic appearance.
+
+3.Adding Interactivity (Rotation & Zoom):
+To make the globe rotatable, I implemented event listeners for mouse or touch events. When the user drags their mouse, I update the globe's rotation (x, y, z) properties.
+For zooming, I typically adjust the camera's position or its fov (field of view) property based on mouse wheel events or pinch gestures.
+
+4.Lighting (Optional but Recommended):
+While a <MeshBasicMaterial> doesn't require light, for a more realistic look with shadows and highlights, I would use <MeshStandardMaterial> or <MeshPhongMaterial> and add <Light> objects to the scene (like <AmbientLight> for overall illumination and <DirectionalLight> to simulate the sun).
+
+5.Animation Loop
+The animation loop is crucial for bringing the 3D globe to life. It's a function that gets called repeatedly, typically 60 times per second (60 FPS), using <requestAnimationFrame>.
+
+Inside this loop:
+
+Update Globe State: I update the globe's rotation based on user input or an automatic rotation setting. This might involve incrementing its <rotation.y> property slightly each frame.
+
+Render the Scene: I call <renderer.render(scene, camera)>. This tells Three.js to take the current state of the scene and the camera's viewpoint and draw it onto the canvas.
+This continuous process of updating and rendering creates the illusion of smooth motion, whether it's the globe spinning on its own or responding to your mouse movements.
+
+Drag to explore skills universe
+$ git log --stat --oneline
+2025-11 - Present
+a1b2ca2
+HEAD -> engineer
+EboSoft Solutions
+Full Stack Engineer @ EboSoft Solutions
+Led a team of 5 engineers to build production platforms including RoPulse and an AI-assisted fleet-dispatch system for Taxi Ruf Rashid, Germany. Developed predictive dispatch, real-time telemetry, 30+ REST APIs, Redis caching, and a WebSocket-based kitchen system. Achieved 180ms API response times, 70% fewer database calls, 30% lower infrastructure costs, and 45% fewer production defects.
+
+React
+Next.js
+TypeScript
+NestJS
+Spring Boot
+MongoDB
+AWS
+Docker
+Git
+Jira
+Figma
+Flutter
+12 files changed
++100 insertions
+-10 deletions
+2025-08 - 2025-10
+a1b2ca1
+HEAD -> engineer
+POS Arabia
+Full Stack Software Engineer @ POS Arabia
+Developed multi-tenant POS SaaS billing modules with a granular RBAC matrix ensuring data isolation across administrative and staff hierarchies. Designed an offline-safe invoice-numbering engine using block-reservation allocation to prevent sequence collisions across disconnected branches, meeting multi-region tax compliance (PRA/SRA, VAT). Integrated a multi-method authentication layer (ZKTeco biometrics, RFID/NFC, PIN fallback) with real-time audit logging and schedule-mismatch enforcement.
+
+Flutter
+Next.JS
+Spring
+API Integration
+NestJS
+PostgreSQL
+Docker
+7 files changed
++120 insertions
+-15 deletions
+2025-05 - 2025-07
+a1b2ca0
+HEAD -> intern
+EboSoft Solutions
+Software Engineering Intern @ EboSoft Solutions
+Assisted in maintaining and extending full-stack desktop and web applications, actively participating in agile daily standups, code reviews, and sprint planning sessions. Diagnosed and resolved critical backend bugs and UI rendering bottlenecks, improving overall application stability and user experience. Participated in agile stand-ups, code reviews, and sprint planning across the full SDLC using Git-based workflows.
+
+Next.js
+NestJS
+Spring
+Java
+Flutter
+Microservices
+Docker
+Typescript
+CI/CD
+9 files changed
++140 insertions
+-20 deletions
+2022-06 - 2024-05
+a1b2c-1
+HEAD -> developer
+Freelance - Upwork/ Fiverr
+Full Stack Developer @ Freelance - Upwork/ Fiverr
+Developed and maintained web applications
+
+JavaScript
+Express
+PostgreSQL
+React
+4 files changed
++160 insertions
+-25 deletions
+Initial Commit (Hello World)
+$ ls -la ~/projects
+Repositories
+23
+Developer Portfolios
+Public
+Updated 27 days ago
+Blog App
+Public
+HTML
+Updated 2 months ago
+Momin 786
+Public
+Updated 2 months ago
+Models.dev
+Public
+Updated 3 months ago
+Stormly WeatherWeb
+Public
+JavaScript
+Updated 5 months ago
+WorkForge
+Public
+JavaScript
+Updated 5 months ago
+Principles In Code
+Public
+Java
+Updated 5 months ago
+Ledgerly
+Public
+JavaScript
+Updated 5 months ago
+Cyber Strike Unity
+Public
+Mathematica
+Updated 5 months ago
+Modito Online Code Editor
+Public
+JavaScript
+Updated 5 months ago
+Hammerr Bidding
+Public
+JavaScript
+Updated 5 months ago
+Shopwave Flutter
+Public
+Dart
+Updated 5 months ago
+Checkmate Flutter
+Public
+C++
+Updated 5 months ago
+SkyVault Weatherly
+Public
+Dart
+Updated 5 months ago
+MoBlog
+Public
+Dart
+Updated 5 months ago
+Fuelo
+Public
+TypeScript
+Updated 5 months ago
+QR Studio
+Public
+Python
+Updated 5 months ago
+FitPage
+Public
+TypeScript
+Updated 6 months ago
+Forage Midas
+Public
+Updated 7 months ago
+Software Architecture Design
+Public
+Java
+Updated 1 years ago
+Momin 7861
+Public
+Updated 2 years ago
+PF Lab Programs In C
+Public
+C
+Updated 2 years ago
+Data Structures In Java
+Public
+Java
+Updated 2 years ago
+Pinned Projects
+TrackMate Journey Tracking System
+Public
+Production-ready cross-platform journey tracking platform with real-time GPS tracking, intelligent fuel estimation, social features, and multi-mode transport support. Full-stack microservices architecture.
+
+Spring Boot
+Java
+Kafka
+PostgreSQL
+ScyllaDB
+Redis
+React
+Flutter
+Spring Boot
+44
+1
+Demo
+Ripple
+Public
+Ripple is a production-ready, decentralized peer-to-peer messaging application that operates entirely over Bluetooth Low Energy (BLE) mesh networks.
+
+Flutter
+Next.js
+TypeScript
+Kotlin
+Bluetooth Low Energy
+X25519
+Flutter
+10
+9
+Demo
+StockLens
+Public
+AI-Powered Stock Market Analysis and Investment Advisor. This application is not for real trading, but rather a mock analytical platform for educational and decision-support purposes.
+
+React
+TypeScript
+Python
+TensorFlow
+PostgreSQL
+Node.js
+Express
+React
+31
+12
+Demo
+ResuMate
+Public
+A full-stack resume builder application that allows users to create ATS-optimized resumes in minutes. It features real-time previews, professional templates, smart writing assistance, and seamless PDF/DOCX exports.
+
+Next.js 14
+React
+TypeScript
+Tailwind CSS
+Supabase
+Google Gemini API
+Framer Motion
+Next.js 14
+33
+10
+Demo
+View all repositories
+$ ls -la ~/blogs
+ImagePinned
+May 1, 2026
+6 min read
+Your AI Tools Are Getting More Expensive — And It's Only Going to Get Worse
+GitHub Copilot paused signups, removed models, and is switching to token billing. Amazon Bedrock keeps locking models behind walls.
+
+Read article
+ErrorPinned
+Apr 17, 2026
+6 min read
+Almost Half of AI-Written Code Fails in Production — Here's Why That Matters
+A new report found that 44% of AI-generated code breaks when it hits real users. Not in testing. In production. Here's what's actually going on and what engineers should do about it.
+
+Read article
+ai-softwarePinned
+Feb 10, 2026
+4 min read
+AI Agents Are Changing How We Write Software — And Most Devs Aren't Ready
+AI agents don't just autocomplete your code anymore. They plan, execute, debug, and ship. Here's what that actually means for software engineers right now.
+
+AI
+Software Engineering
+Developer Tools
+Read article
+View all blogs
+$ ./contact.exe
+contact_info.json
+{
+"status": "open_to_work",
+"email": "hi@abdulmomin.dev",
+"socials": {
+"github": "@Momin-786",
+"linkedin": "@abdul-momin7863",
+"twitter": "@abdulmomin7863"
+},
+"location": "Gujranwala, Pakistan"
+}
+// Waiting for connection...
+_
+TS
+sendMessage.ts
+×
+mail.compose
+secure channel
+to: hi@abdulmomin.dev
+response: within 24h
+Name
+Your Name
+Email
+your@email.com
+Subject
+Project inquiry / Collaboration
+Message
+Tell me about your project, timeline, and goals...
+
+// Protected by spam filters and rate limits
+
+Send Message
+Abdul Momin | Software Engineer
+Built with <3 using Next.js, TypeScript & Tailwind
+
+© 2026 Abdul Momin. All rights reserved.
+
+
+
+Abdul Momin
+Hey! I'm Abdul — well, his AI twin. Ask me anything about my work, or pick a topic below.
+
+How did you make the 3D model in the Skills.json section
+
+Abdul Momin
+Ah, you
+
+Can you explain how you made the Skills.json section of your Portfolio
+
+Abdul Momin
+I used Three.js and WebGL to create the 3D globe you see on my portfolio site! It's a really cool way to visualize data and add a dynamic element. I also integrated it with Sanity CMS for content management and built a custom AI chatbot to enhance the user experience.
+
+Can you fully articulate the entire process that was used to make the 3D globe
+
+Abdul Momin
+I built the 3D globe using Three.js and WebGL, which allowed me to create that interactive, dynamic visualization. I then integrated it with Sanity CMS to manage the content displayed on the globe, and I also developed an AI chatbot to make the site more engaging.
+
+Can you Provide an in depth explanation of the Process of making the 3D globe in your portfolio
+
+Abdul Momin
+I'm happy to share more about how I built the 3D globe for my portfolio!
+
+The core of the 3D globe is powered by Three.js, a JavaScript library that makes it much easier to work with WebGL. WebGL itself is a browser API that allows for hardware-accelerated 3D graphics rendering directly in the browser, without needing plugins.
+
+Here's a breakdown of the process:
+
+Setting up the Scene: I started by creating a basic Three.js scene. This involves:
+
+A Scene object: This is where all the objects, lights, and cameras will be placed.
+A Camera: I used a PerspectiveCamera to simulate how a human eye sees the world, defining its field of view, aspect ratio, and near/far clipping planes.
+A Renderer: The WebGLRenderer is responsible for drawing the scene from the camera's perspective onto an HTML <canvas> element.
+Creating the Globe Geometry:
+
+I used a SphereGeometry to create the basic shape of the globe. I could specify the number of segments for width and height to control its smoothness.
+For the texture, I applied an image of the Earth (a texture map) to the sphere's surface using a MeshBasicMaterial or MeshStandardMaterial. This gives it the realistic appearance.
+Adding Interactivity (Rotation & Zoom):
+
+To make the globe rotatable, I implemented event listeners for mouse or touch events. When the user drags their mouse, I update the globe's rotation (x, y, z) properties.
+For zooming, I typically adjust the camera's position or its fov (field of view) property based on mouse wheel events or pinch gestures.
+Lighting (Optional but Recommended):
+
+While a MeshBasicMaterial doesn't require light, for a more realistic look with shadows and highlights, I would use MeshStandardMaterial or MeshPhongMaterial and add Light objects to the scene (like AmbientLight for overall illumination and DirectionalLight to simulate the sun).
+Animation Loop:
+
+The animation loop is crucial for bringing the 3D globe to life. It's a function that gets called repeatedly, typically 60 times per second (60 FPS), using requestAnimationFrame.
+
+Inside this loop:
+
+Update Globe State: I update the globe's rotation based on user input or an automatic rotation setting. This might involve incrementing its rotation.y property slightly each frame.
+Render the Scene: I call renderer.render(scene, camera). This tells Three.js to take the current state of the scene and the camera's viewpoint and draw it onto the canvas.
+This continuous process of updating and rendering creates the illusion of smooth motion, whether it's the globe spinning on its own or responding to your mouse movements.
+
+Specifically, I used an <AmbientLight> to provide a soft, overall illumination across the entire scene, ensuring that no part of the globe was completely dark. To simulate a primary light source, like the sun, I also added a <DirectionalLight>. This light casts shadows and creates highlights, making the spherical shape of the globe more apparent and adding depth to its texture.

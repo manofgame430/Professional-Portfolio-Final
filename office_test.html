@@ -1,0 +1,2136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Office</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #101010;
+            cursor: default;
+        }
+
+        #office-canvas {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        #office-canvas canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        #office-canvas .project-box-label {
+            padding: 0.3rem 0.55rem;
+            color: #ffcf91;
+            background: rgba(16, 16, 16, 0.88);
+            border: 1px solid #ff6e00;
+            box-shadow: 0 0 10px rgba(255, 110, 0, 0.45);
+            font: 700 0.68rem "Courier New", Courier, monospace;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        #office-controls {
+            position: fixed;
+            left: 1rem;
+            bottom: 1rem;
+            z-index: 2;
+            padding: 0.55rem 0.75rem;
+            color: rgba(255, 239, 218, 0.72);
+            background: rgba(16, 16, 16, 0.48);
+            border: 1px solid rgba(255, 207, 145, 0.22);
+            font: 0.72rem/1.6 "Courier New", Courier, monospace;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+            text-shadow: 0 1px 3px #000;
+        }
+
+        #look-cursor {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            z-index: 2;
+            display: none;
+            width: 14px;
+            height: 14px;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(255, 239, 218, 0.55);
+            border-radius: 50%;
+            box-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+            pointer-events: none;
+        }
+
+        #look-cursor::after {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 2px;
+            content: "";
+            transform: translate(-50%, -50%);
+            background: rgba(255, 239, 218, 0.72);
+            border-radius: 50%;
+        }
+
+        #loading-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        #desk-prompt {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            z-index: 2;
+            display: none;
+            transform: translate(-50%, -50%);
+            padding: 1.5rem;
+            color: white;
+            background: rgba(16, 16, 16, 0.95);
+            border: 1px solid #ff6e00;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #desk-prompt button {
+            margin: 1rem 0.35rem 0;
+            padding: 0.6rem 1rem;
+            cursor: pointer;
+        }
+
+        #computer-view {
+            position: fixed;
+            inset: 0;
+            z-index: 3;
+            display: none;
+            background: rgba(0, 0, 0, 0.82);
+            cursor: default;
+        }
+
+        #computer-screen {
+            width: min(80vw, 700px);
+            height: min(60vh, 500px);
+            margin: 10vh auto 0;
+            display: block;
+            position: relative;
+            overflow: hidden;
+            background: #101010;
+        }
+
+        #computer-screen canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        #computer-screen .skill-label {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #ff6e00;
+            font: 12px Arial, sans-serif;
+            text-shadow: 0 0 6px #ff6e00;
+            white-space: nowrap;
+        }
+
+        #computer-screen .skill-label img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        #exit-computer {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.7rem 1rem;
+            cursor: pointer;
+        }
+
+        #evidence-view {
+            position: fixed;
+            inset: 0;
+            z-index: 4;
+            display: none;
+            pointer-events: none;
+            place-items: center;
+            background: rgba(8, 8, 8, 0.88);
+            cursor: default;
+        }
+
+        #evidence-board {
+            position: relative;
+            width: min(86vw, 900px);
+            height: min(76vh, 620px);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(0.6rem, 2vw, 1.2rem);
+            padding: clamp(1rem, 3vw, 2rem);
+            overflow: auto;
+            background: #8a6748;
+            border: 12px solid #30251d;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        .evidence-note {
+            min-height: 120px;
+            padding: 1rem;
+            color: #292820;
+            background: #e9dfc8;
+            border: 1px solid #a89b78;
+            box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.35);
+            font-family: Georgia, serif;
+        }
+
+        .evidence-note.is-selected {
+            outline: 4px solid #ff6e00;
+            transform: rotate(-1deg) scale(1.03);
+        }
+
+        .skill-label {
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .evidence-note h3 {
+            margin: 0 0 0.6rem;
+            color: #a64225;
+        }
+
+        #exit-evidence {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 5;
+            padding: 0.7rem 1rem;
+            cursor: pointer;
+        }
+
+        #project-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 6;
+            display: none;
+            place-items: center;
+            padding: 1rem;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(30, 23, 18, 0.68), rgba(5, 6, 8, 0.94)),
+                rgba(5, 6, 8, 0.88);
+            backdrop-filter: blur(5px);
+        }
+
+        #project-file {
+            --case-paper: #e9dfc8;
+            --case-ink: #292820;
+            --case-muted: #68604f;
+            --case-accent: #a64225;
+            width: min(960px, calc(100vw - 2rem));
+            max-height: min(90vh, 860px);
+            overflow: auto;
+            padding: clamp(1.2rem, 4vw, 2.8rem);
+            color: var(--case-ink);
+            background-color: var(--case-paper);
+            background-image:
+                linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.04)),
+                repeating-linear-gradient(0deg, transparent 0, transparent 27px, rgba(66,57,42,.075) 28px, transparent 29px);
+            border: 1px solid rgba(65,52,35,.55);
+            box-shadow: 0 28px 90px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.55);
+            animation: project-file-enter 360ms cubic-bezier(.2,.75,.25,1) both;
+        }
+
+        #project-file header,
+        #project-file footer {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        #project-file header {
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--case-ink);
+        }
+
+        #project-file .project-kicker,
+        #project-file .project-meta,
+        #project-file footer {
+            color: var(--case-muted);
+            font: 700 .68rem "Courier New", Courier, monospace;
+            letter-spacing: .11em;
+            text-transform: uppercase;
+        }
+
+        #project-file h2 {
+            margin: .4rem 0;
+            font: clamp(1.45rem, 3.5vw, 2.4rem)/1.05 Georgia, "Times New Roman", serif;
+            text-transform: uppercase;
+        }
+
+        #project-file .project-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 1.2rem;
+            padding: 1.25rem 0;
+        }
+
+        #project-file .project-media {
+            width: 100%;
+            max-height: 340px;
+            object-fit: contain;
+            background: #171512;
+        }
+
+        #project-file .project-description {
+            line-height: 1.65;
+            font: 1rem/1.65 Georgia, "Times New Roman", serif;
+        }
+
+        #project-file .project-tech h3 {
+            margin: 0 0 .5rem;
+            color: var(--case-accent);
+            font: 700 .7rem "Courier New", Courier, monospace;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        #project-file .project-tech ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .45rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #project-file .project-tech li {
+            padding: .3rem .5rem;
+            border: 1px solid rgba(65,52,35,.35);
+            font: .78rem "Courier New", Courier, monospace;
+        }
+
+        #project-file.experience-dossier .experience-entry {
+            display: grid;
+            grid-template-columns: minmax(140px, 0.7fr) 1.3fr;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(41,40,32,.25);
+        }
+
+        #project-file.experience-dossier .experience-entry img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            background: #171512;
+        }
+
+        #project-file.experience-dossier .experience-entry h3 {
+            margin-bottom: .65rem;
+            color: var(--case-accent);
+            font: 700 1rem Georgia, "Times New Roman", serif;
+        }
+
+        #project-file.experience-dossier .experience-entry h3::before {
+            content: attr(data-record);
+            display: block;
+            margin-bottom: .45rem;
+            color: var(--case-muted);
+            font: 700 .62rem "Courier New", Courier, monospace;
+            letter-spacing: .1em;
+        }
+
+        #project-file.experience-dossier .experience-entry p {
+            font: 1rem/1.6 Georgia, "Times New Roman", serif;
+        }
+
+        #project-file .project-actions {
+            display: flex;
+            gap: .7rem;
+            align-items: center;
+        }
+
+        #project-file button,
+        #project-file .project-github {
+            padding: .65rem .8rem;
+            color: #f5eee0;
+            background: #27251f;
+            border: 1px solid #27251f;
+            font: 700 .67rem "Courier New", Courier, monospace;
+            letter-spacing: .08em;
+            text-decoration: none;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        #project-file footer {
+            padding-top: .8rem;
+            border-top: 1px solid rgba(41,40,32,.55);
+        }
+
+        .project-choice {
+            display: block;
+            margin-top: .4rem;
+            padding: 0;
+            color: #a64225;
+            background: none;
+            border: 0;
+            font: inherit;
+            text-align: left;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        @keyframes project-file-enter {
+            from { opacity: 0; transform: translateY(18px) scale(.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 640px) {
+            #project-file .project-content {
+                grid-template-columns: 1fr;
+            }
+
+            #project-file.experience-dossier .experience-entry {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div id="office-canvas"></div>
+    <div id="look-cursor" aria-hidden="true"></div>
+    <aside id="office-controls" aria-label="Office controls">
+        WASD — Walk<br>
+        Mouse — Look<br>
+        ESC — Unlock mouse
+    </aside>
+
+    <div id="loading-message">
+        Loading office...
+    </div>
+
+    <div id="desk-prompt" role="dialog" aria-modal="true">
+        <p>Would you like to see a condensed portfolio?</p>
+        <button id="view-portfolio" type="button">Yes</button>
+        <button id="close-desk-prompt" type="button">No</button>
+    </div>
+
+    <div id="computer-view" role="dialog" aria-modal="true">
+        <div id="computer-screen"></div>
+        <button id="exit-computer" type="button">Return to office</button>
+    </div>
+
+    <div id="evidence-view" role="dialog" aria-modal="true" aria-hidden="true">
+        <button id="exit-evidence" type="button">Return to icosahedron</button>
+        <div id="evidence-board"></div>
+    </div>
+
+    <div id="project-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <article id="project-file"></article>
+    </div>
+
+    <audio id="office-music" loop preload="auto">
+        <source src="audio/On The Case.wav" type="audio/wav">
+    </audio>
+
+    <script type="module">
+
+        import * as THREE from "three";
+
+        import { GLTFLoader } from
+            "three/addons/loaders/GLTFLoader.js";
+
+        import { PointerLockControls } from
+            "three/addons/controls/PointerLockControls.js";
+
+        import { CSS2DRenderer, CSS2DObject } from
+            "three/addons/renderers/CSS2DRenderer.js";
+
+        import { createPortfolioIcosahedron } from
+            "./js/portfolio-icosehadron.js";
+
+        import { officeProjects } from
+            "./js/office-projects.js";
+
+        import { officeExperience } from
+            "./js/office-experience.js";
+
+        const music = document.getElementById("office-music");
+        const musicShouldPlay =
+            sessionStorage.getItem("officeMusicPlaying") !== "false";
+        const musicTime = Number(
+            sessionStorage.getItem("officeMusicTime") || 0
+        );
+
+        music.currentTime = musicTime;
+
+        if (musicShouldPlay) {
+            music.play().catch(() => {
+                const resumeMusic = () => {
+                    music.play().catch(() => {});
+                    document.removeEventListener("pointerdown", resumeMusic);
+                    document.removeEventListener("keydown", resumeMusic);
+                };
+
+                document.addEventListener("pointerdown", resumeMusic, { once: true });
+                document.addEventListener("keydown", resumeMusic, { once: true });
+            });
+        }
+
+
+        // 1. Create the scene
+
+        const scene = new THREE.Scene();
+
+        scene.background = new THREE.Color(0x101010);
+
+
+        // 2. Create the camera
+
+        const camera = new THREE.PerspectiveCamera(
+            60,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            1000
+        );
+
+
+        // 3. Create the renderer
+
+        const renderer = new THREE.WebGLRenderer({
+            antialias: true
+        });
+
+        renderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+        );
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio, 2)
+        );
+
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+        renderer.toneMappingExposure = 1;
+
+        document
+            .getElementById("office-canvas")
+            .appendChild(renderer.domElement);
+
+        const officeLabelRenderer = new CSS2DRenderer();
+        const officeCanvas = document.getElementById("office-canvas");
+        officeCanvas.appendChild(officeLabelRenderer.domElement);
+        officeLabelRenderer.setSize(window.innerWidth, window.innerHeight);
+        officeLabelRenderer.domElement.style.position = "absolute";
+        officeLabelRenderer.domElement.style.inset = "0";
+        officeLabelRenderer.domElement.style.pointerEvents = "none";
+        officeLabelRenderer.domElement.style.zIndex = "1";
+
+
+        // 4. Add lighting
+
+        const ambientLight = new THREE.AmbientLight(
+            0xffffff,
+            0.8
+        );
+
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(
+            0xffffff,
+            1.5
+        );
+
+        directionalLight.position.set(10, 15, 10);
+
+        scene.add(directionalLight);
+
+
+        // 5. Create camera controls
+
+        const controls = new PointerLockControls(
+            camera,
+            renderer.domElement
+        );
+        const lookCursor = document.getElementById("look-cursor");
+        controls.addEventListener("lock", () => {
+            lookCursor.style.display = "block";
+        });
+        controls.addEventListener("unlock", () => {
+            lookCursor.style.display = "none";
+        });
+
+        const keys = new Set();
+
+        const movement = new THREE.Vector3();
+
+        const forward = new THREE.Vector3();
+
+        const right = new THREE.Vector3();
+
+        const colliders = [];
+
+        const collisionBounds = [];
+
+        const deskInteractables = [];
+
+        const computerInteractables = [];
+
+        const paperStackPrompt = [];
+
+        const paperStackAbout = [];
+
+        const projectBoxObjects = [];
+
+        const projectBoxTargets = [];
+
+        const projectBoxLabels = [];
+
+        const experienceLockerObjects = [];
+
+        const interactableMarkers = [];
+
+        let evidenceBoardObject = null;
+
+        let projectShelfObject = null;
+
+        let computerAnchorPosition = null;
+
+        let computerAnchorQuaternion = null;
+
+        let computerLookTarget = null;
+
+        let computerMonitorObject = null;
+
+        let roomBounds = null;
+
+        const pointer = new THREE.Vector2();
+
+        const interactionRay = new THREE.Raycaster();
+
+        const collisionRay = new THREE.Raycaster();
+
+        const playerRadius = 0.35;
+
+        let floorY = 0;
+
+        let computerViewActive = false;
+
+        let savedCameraPosition;
+
+        let savedCameraQuaternion;
+
+        let cameraTransition = null;
+
+        let projectReturnState = null;
+
+        const computerScene = new THREE.Scene();
+
+        const computerCamera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+        // Background displayed on the physical monitor
+        computerScene.background = new THREE.Color(0x101010);
+
+        // Dedicated camera for the physical monitor display
+        const monitorCamera = new THREE.PerspectiveCamera(
+            45,
+            0.50 / 0.40,
+            0.1,
+            100
+        );
+
+        monitorCamera.position.set(0, 0, 7);
+
+        // Create the texture that will be displayed on the monitor plane
+        const monitorRenderTarget = new THREE.WebGLRenderTarget(
+            1024,
+            768,
+            {
+                minFilter: THREE.LinearFilter,
+                magFilter: THREE.LinearFilter,
+                format: THREE.RGBAFormat,
+                depthBuffer: true
+            }
+        );
+
+        const computerScreen = document.getElementById("computer-screen");
+
+        const computerRenderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true
+        });
+
+        computerScreen.appendChild(computerRenderer.domElement);
+
+        const computerLabels = new CSS2DRenderer();
+
+        computerScreen.appendChild(computerLabels.domElement);
+
+        computerLabels.domElement.style.position = "absolute";
+        computerLabels.domElement.style.inset = "0";
+        computerLabels.domElement.style.pointerEvents = "auto";
+
+        const skillDescriptions = {
+            Python: { projects: ["Delvin in the Dungeon", "Website-uptime-monitor", "Smart file organizer", "SQL Expense Tracker", "Limbus Company Fangame"], libraries: ["Pygame", "Pickle", "DJango"] },
+            JavaScript: { projects: ["Haunted Corp"], libraries: ["React", "Prisma", "Express"] },
+            HTML: { projects: ["Haunted Corp"], libraries: ["Bootstrap"] },
+            CSS: { projects: ["Haunted Corp"], libraries: ["Bootstrap"] },
+            SQL: { projects: ["Haunted Corp", "SQL Expense Tracker"], libraries: [] },
+            PostgreSQL: { projects: ["Haunted Corp"], libraries: [] }
+        };
+
+        const evidenceView = document.getElementById("evidence-view");
+        const evidenceBoard = document.getElementById("evidence-board");
+        const projectOverlay = document.getElementById("project-overlay");
+        const projectFile = document.getElementById("project-file");
+
+        function enterEvidenceView(skillName) {
+            controls.unlock();
+            computerViewActive = true;
+
+            evidenceBoard.replaceChildren();
+
+            Object.entries(skillDescriptions).forEach(([name, data]) => {
+                const note = document.createElement("article");
+                note.className = "evidence-note";
+                if (name === skillName) note.classList.add("is-selected");
+
+                const heading = document.createElement("h3");
+                heading.textContent = name;
+                note.appendChild(heading);
+
+                const projectsLabel = document.createElement("p");
+                projectsLabel.innerHTML = "<strong>Projects:</strong>";
+                note.appendChild(projectsLabel);
+
+                data.projects.forEach((projectName) => {
+                    const project = findOfficeProject(projectName);
+                    if (!project) return;
+
+                    const button = document.createElement("button");
+                    button.className = "project-choice";
+                    button.type = "button";
+                    button.textContent = project.title;
+                    button.addEventListener("click", () => {
+                        openOfficeProject(project);
+                    });
+                    note.appendChild(button);
+                });
+
+                const libraries = document.createElement("p");
+                libraries.innerHTML =
+                    `<strong>Libraries:</strong> ${data.libraries.join(" • ") || "No listed libraries"}`;
+                note.appendChild(libraries);
+
+                evidenceBoard.appendChild(note);
+            });
+
+            computerView.style.display = "none";
+            startCameraTransition(
+                evidenceBoardObject,
+                2.8,
+                () => {
+                    evidenceView.style.display = "grid";
+                    evidenceView.setAttribute("aria-hidden", "false");
+                    evidenceView.style.pointerEvents = "auto";
+                    setUiCursor(true);
+                },
+                {
+                    waypoints: computerAnchorPosition
+                        ? [computerAnchorPosition]
+                        : [],
+                    ignoreObjects: computerInteractables
+                }
+            );
+        }
+
+        const computerDisplay = createPortfolioIcosahedron({
+            scale: 0.16,
+            iconPath: "Images/Icons/",
+            labelClass: "skill-label",
+            iconScale: 1.5,
+            onSkillClick: enterEvidenceView
+        });
+
+        // Keep the monitor icons and rows compact inside the fixed office UI.
+        // Match the portfolio surface settings; 0.16 scale is applied to the whole model.
+        computerDisplay.setLayout({
+            iconSize: 24,
+            spacing: 5,
+            radius: 12,
+            zOffset: 2.25
+        });
+
+        computerLabels.domElement.addEventListener("click", (event) => {
+
+            const label = event.target.closest(".skill-label");
+
+            if (!label) return;
+
+            const skillName = label.textContent.trim();
+
+            if (!skillDescriptions[skillName]) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            enterEvidenceView(skillName);
+
+        });
+
+        const computerIcosahedron = computerDisplay.group;
+
+        computerScene.add(computerIcosahedron);
+
+        // const computerIcosahedron = new THREE.Group();
+        // const computerObjectModel = new THREE.Group();
+        // const computerGeometry = new THREE.IcosahedronGeometry(15, 2);
+        // const computerSolid = new THREE.Mesh(
+        //     computerGeometry,
+        //     new THREE.MeshBasicMaterial({
+        //         color: 0x101010
+        //     })
+        // );
+        // const computerWire = new THREE.Mesh(
+        //     computerGeometry,
+        //     new THREE.MeshBasicMaterial({
+        //         color: 0xff6e00,
+        //         wireframe: true,
+        //         transparent: true,
+        //         opacity: 0.9
+        //     })
+        // );
+        // const computerGlow = new THREE.Mesh(
+        //     computerGeometry,
+        //     new THREE.MeshBasicMaterial({
+        //         color: 0xff6e00,
+        //         wireframe: true,
+        //         transparent: true,
+        //         opacity: 0.12,
+        //         depthWrite: false,
+        //         blending: THREE.AdditiveBlending
+        //     })
+        // );
+
+        // computerGlow.scale.setScalar(1.025);
+
+        // computerObjectModel.add(computerSolid, computerWire, computerGlow);
+        // computerIcosahedron.add(computerObjectModel);
+        // computerIcosahedron.scale.setScalar(0.16);
+        // computerScene.add(computerIcosahedron);
+
+        // const skills = [
+        //     ["React", "React.ico"],
+        //     ["HTML", "HTML.webp"],
+        //     ["CSS", "CSS.png"],
+        //     ["JavaScript", "JavaScript.png"],
+        //     ["Python", "Python.png"],
+        //     ["Java", "Java.png"],
+        //     ["Three.js", "Three.js.png"],
+        //     ["SQL", "SQL.png"],
+        //     ["Git", "Git.webp"],
+        //     ["Godot", "Godot.png"],
+        //     ["Django", "DJango.webp"],
+        //     ["Spring", "Spring.png"]
+        // ];
+
+        // skills.forEach(([name, file], index) => {
+        //     const row = index < 6 ? 0 : 1;
+        //     const column = index % 6;
+        //     const angle = column * Math.PI * 2 / 6;
+        //     const label = document.createElement("div");
+        //     label.className = "skill-label";
+        //     label.innerHTML =
+        //         `<img src="Images/Icons/${file}" alt="">${name}`;
+        //     const labelObject = new CSS2DObject(label);
+        //     labelObject.position.set(
+        //         row === 0 && column === 0 ? 0 : Math.sin(angle) * 2.55,
+        //         row === 0 ? 1 : -1,
+        //         row === 0 && column === 0 ? 2.55 : Math.cos(angle) * 2.55
+        //     );
+        //     labelObject.scale.setScalar(0.16);
+        //     computerScene.add(labelObject);
+        // });
+
+        computerCamera.position.z = 7;
+
+        const clock = new THREE.Clock();
+
+        // mouse controls
+        let dragging = false;
+
+        let previousX = 0;
+        let previousY = 0;
+
+        let velocityX = 0;
+        let velocityY = 0;
+
+
+        computerScreen.addEventListener("pointerdown", (event) => {
+
+            if (!computerViewActive) return;
+
+            // Don't capture the pointer when clicking a skill label.
+            // This allows the label's own pointerup event to fire.
+            if (
+                event.target instanceof Element &&
+                event.target.closest(".skill-label")
+            ) {
+                dragging = false;
+                return;
+            }
+
+            // Normal icosahedron dragging behavior.
+            dragging = true;
+
+            previousX = event.clientX;
+            previousY = event.clientY;
+
+            computerScreen.setPointerCapture(event.pointerId);
+
+        });
+
+
+        computerScreen.addEventListener("pointermove", (event) => {
+
+            if (!dragging) return;
+
+            const movementX = event.clientX - previousX;
+            const movementY = event.clientY - previousY;
+
+            velocityY = movementX * 0.008;
+
+            computerIcosahedron.rotation.y += velocityY;
+            computerIcosahedron.rotation.x = 0;
+
+            previousX = event.clientX;
+            previousY = event.clientY;
+        });
+
+        computerScreen.addEventListener("pointerup", () => {
+            dragging = false;
+        });
+
+        computerScreen.addEventListener("pointercancel", () => {
+            dragging = false;
+        });
+
+
+
+        // 6. Load your office model
+
+        const loader = new GLTFLoader();
+
+        loader.load(
+            "./Portfolio_room.glb",
+
+            function (gltf) {
+
+                const office = gltf.scene;
+
+                scene.add(office);
+
+                office.updateMatrixWorld(true);
+
+                office.traverse((object) => {
+
+                    if (!object.isMesh) return;
+
+                    colliders.push(object);
+
+                    collisionBounds.push(
+                        new THREE.Box3().setFromObject(object)
+                    );
+
+                    if (/board|evidence|cork/i.test(object.name)) {
+                        evidenceBoardObject = object;
+                    }
+
+                    if (/shelf|bookcase|rack/i.test(object.name)) {
+                        projectShelfObject = object;
+                    }
+
+                    if (
+                        /box|crate|storage|project.?case/i.test(object.name)
+                        && !/locker|filing.?cabinet/i.test(object.name)
+                    ) {
+                        projectBoxObjects.push(object);
+                    }
+
+                    if (/locker|filing.?cabinet/i.test(object.name)) {
+                        experienceLockerObjects.push(object);
+                    }
+
+                    if (/monitor/i.test(object.name)) {
+                        computerInteractables.push(object);
+                    } else if (/paper|stack|document/i.test(object.name)) {
+                        const paperIndex = paperStackPrompt.length + paperStackAbout.length;
+                        if (paperIndex % 2 === 0) {
+                            paperStackPrompt.push(object);
+                        } else {
+                            paperStackAbout.push(object);
+                        }
+                    } else if (/desk|table|workstation/i.test(object.name)) {
+                        deskInteractables.push(object);
+                    }
+
+                });
+
+                projectBoxObjects.forEach((object) => {
+                    const bounds = new THREE.Box3().setFromObject(object);
+                    const center = bounds.getCenter(new THREE.Vector3());
+                    const duplicate = projectBoxTargets.some((target) =>
+                        target.center.distanceTo(center) < 0.35
+                    );
+
+                    if (!duplicate) {
+                        projectBoxTargets.push({ object, bounds, center });
+                    }
+                });
+
+                projectBoxTargets.sort((a, b) =>
+                    b.center.y - a.center.y
+                    || a.center.x - b.center.x
+                    || a.center.z - b.center.z
+                );
+                projectBoxTargets.forEach((target) => {
+                    target.project = null;
+                });
+
+                officeProjects
+                    .filter((project) => project.boxName)
+                    .forEach((project) => {
+                        const target = projectBoxTargets.find((box) =>
+                            box.object.name === project.boxName
+                        );
+
+                        if (!target) {
+                            console.warn(
+                                `No shelf box named "${project.boxName}" for "${project.title}".`
+                            );
+                            return;
+                        }
+
+                        if (target.project) {
+                            console.warn(
+                                `Shelf box "${project.boxName}" is already assigned to "${target.project.title}".`
+                            );
+                            return;
+                        }
+                        target.project = project;
+                    });
+
+                const unassignedProjects = officeProjects.filter((project) =>
+                    !project.boxName
+                );
+                const availableTargets = projectBoxTargets.filter((target) =>
+                    !target.project
+                );
+                unassignedProjects.forEach((project, index) => {
+                    const target = availableTargets[index];
+                    if (target) target.project = project;
+                });
+
+                projectBoxObjects.length = 0;
+                projectBoxTargets.forEach((target) => {
+                    if (target.project) projectBoxObjects.push(target.object);
+                });
+                if (projectBoxObjects.length < officeProjects.length) {
+                    console.warn(
+                        `Only ${projectBoxObjects.length} of ${officeProjects.length} projects have a shelf box. Add boxes or map projects to valid box names.`
+                    );
+                }
+
+                const topLocker = experienceLockerObjects
+                    .map((object) => ({
+                        object,
+                        bounds: new THREE.Box3().setFromObject(object)
+                    }))
+                    .sort((a, b) => b.bounds.max.y - a.bounds.max.y)[0];
+
+                // Check the materials used by the office
+
+                office.traverse((object) => {
+
+                    if (!object.isMesh) return;
+
+                    const materials = Array.isArray(object.material)
+                        ? object.material
+                        : [object.material];
+
+                    materials.forEach((material) => {
+
+                        console.log(
+                            "Object:",
+                            object.name,
+                            "| Material:",
+                            material.name,
+                            "| Texture:",
+                            material.map ? "Loaded" : "No color texture",
+                            "| Color:",
+                            material.color
+                                ? material.color.getHexString()
+                                : "No color information"
+                        );
+
+                    });
+
+                });
+
+                // Find the physical computer monitor
+                const monitor = office.getObjectByName("computer_monitor");
+
+                if (monitor) {
+                    computerMonitorObject = monitor;
+
+                    // Create the screen surface
+                    const screenGeometry = new THREE.PlaneGeometry(
+                        0.50,
+                        0.40
+                    );
+
+                    // Display the live render-target texture
+                    const screenMaterial = new THREE.MeshBasicMaterial({
+                        map: monitorRenderTarget.texture,
+                        side: THREE.DoubleSide,
+                        toneMapped: false
+                    });
+
+                    const screenPlane = new THREE.Mesh(
+                        screenGeometry,
+                        screenMaterial
+                    );
+
+                    // Position the plane over the monitor screen
+                    screenPlane.position.set(0, 0.284, 0.275);
+
+                    // Attach the plane to the monitor
+                    monitor.add(screenPlane);
+
+                    // Save a reference for future adjustments
+                    window.monitorScreenPlane = screenPlane;
+
+                    console.log("Physical monitor display connected!");
+
+                } else {
+
+                    console.warn("Could not find computer_monitor in the GLB model.");
+
+                }
+
+                // Calculate the dimensions of the model
+
+                const bounds = new THREE.Box3()
+                    .setFromObject(office);
+
+                const center = bounds.getCenter(
+                    new THREE.Vector3()
+                );
+
+                const size = bounds.getSize(
+                    new THREE.Vector3()
+                );
+
+                const maxDimension = Math.max(
+                    size.x,
+                    size.y,
+                    size.z
+                );
+
+                floorY = bounds.min.y;
+                roomBounds = bounds.clone();
+
+                [
+                    // ...deskInteractables,
+                    ...computerInteractables,
+                    ...paperStackPrompt,
+                    ...paperStackAbout
+                ].forEach((object) => {
+                    const markerBounds = new THREE.Box3().setFromObject(object);
+                    const marker = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.08, 12, 8),
+                        new THREE.MeshBasicMaterial({
+                            color: 0xff6e00,
+                            transparent: true,
+                            opacity: 0.9
+                        })
+                    );
+                    marker.position.set(
+                        markerBounds.getCenter(new THREE.Vector3()).x,
+                        floorY + 2.3,
+                        markerBounds.getCenter(new THREE.Vector3()).z
+                    );
+                    marker.userData.baseScale = 1;
+                    scene.add(marker);
+                    interactableMarkers.push(marker);
+                });
+
+                // Position the camera to get a useful
+                // initial view of the office.
+
+                if (computerMonitorObject) {
+                    computerMonitorObject.updateWorldMatrix(true, false);
+                    const monitorPosition = computerMonitorObject.getWorldPosition(
+                        new THREE.Vector3()
+                    );
+                    const monitorQuaternion = computerMonitorObject.getWorldQuaternion(
+                        new THREE.Quaternion()
+                    );
+                    const screenTarget = monitorPosition
+                        .add(new THREE.Vector3(0, 0.28, 0.275)
+                            .applyQuaternion(monitorQuaternion));
+                    computerLookTarget = screenTarget.clone();
+                } else {
+                    computerLookTarget = center.clone();
+                }
+
+                camera.position.set(
+                    center.x + 3.1,
+                    floorY + 1.6,
+                    center.z + maxDimension * 0.35
+                );
+                camera.lookAt(center.x + 3.1, floorY + 1.5, center.z);
+                computerAnchorPosition = camera.position.clone();
+                computerAnchorQuaternion = camera.quaternion.clone();
+
+                projectBoxTargets.forEach((target, index) => {
+                    const project = target.project;
+                    if (!project) return;
+
+                    projectBoxLabels.push(
+                        addObjectSideLabel(
+                            target.object,
+                            project.title,
+                            computerAnchorPosition
+                        )
+                    );
+                });
+
+                if (topLocker) {
+                    addObjectSideLabel(
+                        topLocker.object,
+                        "Experience",
+                        computerAnchorPosition
+                    );
+                }
+
+                [
+                    [paperStackAbout, "About me"],
+                    [paperStackPrompt, "Condensed portfolio"]
+                ].forEach(([stacks, labelText]) => {
+                    const labeledCenters = [];
+                    stacks.forEach((object) => {
+                        const center = new THREE.Box3()
+                            .setFromObject(object)
+                            .getCenter(new THREE.Vector3());
+                        if (labeledCenters.some((point) =>
+                            point.distanceTo(center) < 0.35
+                        )) return;
+
+                        labeledCenters.push(center);
+                        const label = addObjectSideLabel(
+                            object,
+                            labelText,
+                            computerAnchorPosition
+                        );
+                        label.position.set(
+                            center.x,
+                            floorY + 2.3,
+                            center.z
+                        );
+                    });
+                });
+
+                // Hide the loading message
+
+                document.getElementById(
+                    "loading-message"
+                ).style.display = "none";
+
+                console.log("Office loaded successfully!");
+                console.log("Office dimensions:", size);
+                console.log("Office center:", center);
+
+            },
+
+            function (progress) {
+
+                if (progress.total > 0) {
+
+                    const percentage = Math.round(
+                        (progress.loaded / progress.total) * 100
+                    );
+
+                    document.getElementById(
+                        "loading-message"
+                    ).textContent =
+                        `Loading office... ${percentage}%`;
+                }
+
+            },
+
+            function (error) {
+
+                console.error(
+                    "There was an error loading the office:",
+                    error
+                );
+
+                document.getElementById(
+                    "loading-message"
+                ).textContent =
+                    "Unable to load office. Check the console.";
+
+            }
+        );
+
+
+        // 7. Handle window resizing
+
+        window.addEventListener("resize", function () {
+
+            camera.aspect =
+                window.innerWidth / window.innerHeight;
+
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(
+                window.innerWidth,
+                window.innerHeight
+            );
+
+        });
+
+
+        // 8. Animation loop / Camera height
+
+        function hitsCollisionBounds(x, z) {
+
+            const playerBottom = floorY + 0.25;
+            const playerTop = floorY + 2.1;
+
+            return collisionBounds.some((bounds) => {
+
+                if (bounds.max.y < playerBottom || bounds.min.y > playerTop) {
+                    return false;
+                }
+
+                return x + playerRadius > bounds.min.x
+                    && x - playerRadius < bounds.max.x
+                    && z + playerRadius > bounds.min.z
+                    && z - playerRadius < bounds.max.z;
+
+            });
+
+        }
+
+        function resolveCollisions(previousPosition) {
+
+            camera.position.y = floorY + 2.3;
+
+            const targetX = camera.position.x;
+
+            camera.position.x = previousPosition.x;
+
+            if (!hitsCollisionBounds(targetX, camera.position.z)) {
+
+                camera.position.x = targetX;
+
+            }
+
+            const targetZ = camera.position.z;
+
+            camera.position.z = previousPosition.z;
+
+            if (!hitsCollisionBounds(camera.position.x, targetZ)) {
+
+                camera.position.z = targetZ;
+
+            }
+
+        }
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+            const previousPosition = camera.position.clone();
+
+            const delta = clock.getDelta();
+
+            movement.set(0, 0, 0);
+
+            if (keys.has("KeyW")) movement.z += 1;
+            if (keys.has("KeyS")) movement.z -= 1;
+            if (keys.has("KeyA")) movement.x -= 1;
+            if (keys.has("KeyD")) movement.x += 1;
+
+            if (!computerViewActive && !cameraTransition && movement.lengthSq()) {
+
+                camera.getWorldDirection(forward);
+                forward.y = 0;
+                forward.normalize();
+                right.crossVectors(forward, camera.up).normalize();
+
+                camera.position.addScaledVector(
+                    forward,
+                    movement.z * 5 * delta
+                );
+
+                camera.position.addScaledVector(
+                    right,
+                    movement.x * 5 * delta
+                );
+
+            }
+
+            if (!computerViewActive && !cameraTransition) {
+                resolveCollisions(previousPosition);
+            }
+
+            if (cameraTransition) {
+                const transition = cameraTransition;
+                transition.elapsed += delta;
+                const progress = Math.min(
+                    transition.elapsed / transition.duration,
+                    1
+                );
+                const eased = progress * progress * (3 - 2 * progress);
+                const totalLength = transition.lengths.reduce(
+                    (total, length) => total + length,
+                    0
+                );
+                let distanceAlongPath = eased * totalLength;
+                let segmentIndex = 0;
+
+                while (
+                    segmentIndex < transition.lengths.length - 1
+                    && distanceAlongPath > transition.lengths[segmentIndex]
+                ) {
+                    distanceAlongPath -= transition.lengths[segmentIndex];
+                    segmentIndex++;
+                }
+
+                const segmentLength = transition.lengths[segmentIndex] || 1;
+                const segmentProgress = distanceAlongPath / segmentLength;
+                camera.position.lerpVectors(
+                    transition.points[segmentIndex],
+                    transition.points[segmentIndex + 1],
+                    segmentProgress
+                );
+                camera.quaternion.slerpQuaternions(
+                    transition.fromQuaternion,
+                    transition.toQuaternion,
+                    eased
+                );
+
+                if (progress === 1) {
+                    cameraTransition = null;
+                    transition.onComplete();
+                }
+            }
+
+            // Rotate the portfolio object even when the computer view is closed
+            if (!dragging) {
+
+                computerIcosahedron.rotation.y +=
+                    delta * 0.35 + velocityY;
+
+                computerIcosahedron.rotation.x = 0;
+
+                velocityY *= 0.96;
+            }
+
+            // Render the icosahedron scene into the monitor texture
+            const previousRenderTarget = renderer.getRenderTarget();
+
+            renderer.setRenderTarget(monitorRenderTarget);
+
+            renderer.render(
+                computerScene,
+                monitorCamera
+            );
+
+            // Restore the normal office rendering target
+            renderer.setRenderTarget(previousRenderTarget);
+
+            // Render the office with the updated monitor texture
+            renderer.render(scene, camera);
+            officeLabelRenderer.render(scene, camera);
+
+            // Keep the full-screen computer view working
+            if (computerViewActive) {
+
+                computerDisplay.updateLabels(computerCamera);
+
+                computerRenderer.render(
+                    computerScene,
+                    computerCamera
+                );
+
+                computerLabels.render(
+                    computerScene,
+                    computerCamera
+                );
+            }
+
+            // renderer.render(scene, camera);
+
+
+            // if (computerViewActive) {
+
+            //     if (!dragging) {
+
+            //         computerIcosahedron.rotation.y +=
+            //             delta * 0.35 + velocityY;
+
+            //         computerIcosahedron.rotation.x +=
+            //             delta * 0.15 + velocityX;
+
+            //         velocityX *= 0.96;
+            //         velocityY *= 0.96;
+            //     }
+
+            //     computerDisplay.updateLabels(computerCamera);
+
+            //     computerRenderer.render(
+            //         computerScene,
+            //         computerCamera
+            //     );
+
+            //     computerLabels.render(
+            //         computerScene,
+            //         computerCamera
+            //     );
+            // }
+
+            // if (computerViewActive) {
+            //     computerIcosahedron.rotation.y += delta;
+            //     computerIcosahedron.rotation.x += delta * 0.5;
+            //     computerRenderer.render(computerScene, computerCamera);
+            //     computerLabels.render(computerScene, computerCamera);
+            // }
+
+            interactableMarkers.forEach((marker, index) => {
+                const pulse = 1 + Math.sin(clock.elapsedTime * 3 + index) * 0.25;
+                marker.scale.setScalar(pulse);
+                marker.material.opacity = 0.65 + pulse * 0.2;
+            });
+
+        }
+
+        animate();
+
+        const deskPrompt = document.getElementById("desk-prompt");
+        const computerView = document.getElementById("computer-view");
+
+        function setUiCursor(visible) {
+            document.body.style.cursor = "default";
+        }
+
+        function enterComputerView(object) {
+            const bounds = new THREE.Box3().setFromObject(object);
+
+            savedCameraPosition = camera.position.clone();
+            savedCameraQuaternion = camera.quaternion.clone();
+            computerViewActive = true;
+            controls.unlock();
+
+            const screenCenter = bounds.getCenter(new THREE.Vector3());
+            camera.position.set(
+                screenCenter.x,
+                screenCenter.y + bounds.getSize(new THREE.Vector3()).y * 0.2,
+                screenCenter.z + 2.5
+            );
+            camera.lookAt(screenCenter);
+            computerView.style.display = "block";
+            setUiCursor(true);
+            computerRenderer.setSize(
+                computerScreen.clientWidth,
+                computerScreen.clientHeight,
+                false
+            );
+
+            computerCamera.aspect = computerScreen.clientWidth / computerScreen.clientHeight;
+
+            computerCamera.updateProjectionMatrix();
+
+            computerLabels.setSize(
+                computerScreen.clientWidth,
+                computerScreen.clientHeight
+            );
+        }
+
+        function exitComputerView() {
+            computerViewActive = false;
+            camera.position.copy(savedCameraPosition);
+            camera.quaternion.copy(savedCameraQuaternion);
+            computerView.style.display = "none";
+            setUiCursor(false);
+        }
+
+        function cameraPointIsClear(position, ignoredObjects) {
+            if (
+                roomBounds
+                && (
+                    position.x - playerRadius < roomBounds.min.x
+                    || position.x + playerRadius > roomBounds.max.x
+                    || position.z - playerRadius < roomBounds.min.z
+                    || position.z + playerRadius > roomBounds.max.z
+                )
+            ) {
+                return false;
+            }
+
+            const bodyBottom = position.y - 1.6;
+            const bodyTop = position.y + 0.2;
+
+            return !collisionBounds.some((bounds, index) => {
+                if (ignoredObjects.includes(colliders[index])) return false;
+                if (bounds.max.y < bodyBottom || bounds.min.y > bodyTop) {
+                    return false;
+                }
+
+                return position.x + playerRadius > bounds.min.x
+                    && position.x - playerRadius < bounds.max.x
+                    && position.z + playerRadius > bounds.min.z
+                    && position.z - playerRadius < bounds.max.z;
+            });
+        }
+
+        function cameraPathIsClear(points, ignoredObjects) {
+            for (let segment = 0; segment < points.length - 1; segment++) {
+                const start = points[segment];
+                const end = points[segment + 1];
+                const samples = Math.max(
+                    8,
+                    Math.ceil(start.distanceTo(end) / 0.25)
+                );
+
+                for (let sample = 0; sample <= samples; sample++) {
+                    const position = start.clone().lerp(end, sample / samples);
+                    if (!cameraPointIsClear(position, ignoredObjects)) return false;
+                }
+            }
+
+            return true;
+        }
+
+        function findClearCameraPath(start, end, waypoints, ignoredObjects) {
+            const directPath = [start, ...waypoints, end];
+            if (cameraPathIsClear(directPath, ignoredObjects)) return directPath;
+
+            const midpoint = start.clone().add(end).multiplyScalar(0.5);
+            const direction = end.clone().sub(start);
+            direction.y = 0;
+            if (direction.lengthSq() === 0) direction.set(1, 0, 0);
+            direction.normalize();
+
+            const perpendicular = new THREE.Vector3(
+                -direction.z,
+                0,
+                direction.x
+            );
+            const detours = [];
+
+            [1.5, 3, 5, 8].forEach((distance) => {
+                detours.push(
+                    midpoint.clone().addScaledVector(perpendicular, distance),
+                    midpoint.clone().addScaledVector(perpendicular, -distance),
+                    midpoint.clone().add(new THREE.Vector3(distance, 0, 0)),
+                    midpoint.clone().add(new THREE.Vector3(-distance, 0, 0)),
+                    midpoint.clone().add(new THREE.Vector3(0, 0, distance)),
+                    midpoint.clone().add(new THREE.Vector3(0, 0, -distance))
+                );
+            });
+
+            for (const detour of detours) {
+                const path = [start, ...waypoints, detour, end];
+                if (cameraPathIsClear(path, ignoredObjects)) return path;
+            }
+
+            console.warn("No collision-free camera route found; using direct path.");
+            return directPath;
+        }
+
+        function startCameraTransition(
+            targetObject,
+            distance,
+            onComplete,
+            { waypoints = [], ignoreObjects = [] } = {}
+        ) {
+            const start = camera.position.clone();
+            let focusPoint;
+            let targetBounds = null;
+
+            if (targetObject) {
+                targetBounds = new THREE.Box3().setFromObject(targetObject);
+                focusPoint = targetBounds.getCenter(new THREE.Vector3());
+            } else {
+                focusPoint = start.clone().add(
+                    camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(4)
+                );
+            }
+
+            const approach = start.clone().sub(focusPoint);
+            approach.y = 0;
+            if (approach.lengthSq() === 0) {
+                approach.set(0, 0, 1);
+            }
+            approach.normalize();
+
+            const targetSize = targetBounds
+                ? targetBounds.getSize(new THREE.Vector3())
+                : new THREE.Vector3(1, 1, 1);
+            const approachDistance = Math.max(
+                targetSize.length() * 1.25,
+                distance
+            );
+            const destination = focusPoint.clone()
+                .addScaledVector(approach, approachDistance);
+            destination.y = floorY + 2.3;
+
+            const destinationCamera = camera.clone();
+            destinationCamera.position.copy(destination);
+            destinationCamera.lookAt(focusPoint);
+
+            const ignored = [
+                ...ignoreObjects,
+                ...(targetObject ? [targetObject] : [])
+            ];
+            const path = findClearCameraPath(
+                start,
+                destination,
+                waypoints.map((point) => point.clone()),
+                ignored
+            );
+
+            computerViewActive = true;
+            controls.unlock();
+            cameraTransition = {
+                points: path,
+                lengths: path.slice(1).map((point, index) =>
+                    point.distanceTo(path[index])
+                ),
+                fromQuaternion: camera.quaternion.clone(),
+                toQuaternion: destinationCamera.quaternion.clone(),
+                elapsed: 0,
+                duration: Math.max(1.15, path.length * 0.28),
+                onComplete
+            };
+        }
+
+        function addObjectSideLabel(object, text, referencePosition) {
+            const bounds = new THREE.Box3().setFromObject(object);
+            const center = bounds.getCenter(new THREE.Vector3());
+            const side = referencePosition.clone().sub(center);
+            side.y = 0;
+            if (side.lengthSq() === 0) side.set(0, 0, 1);
+            side.normalize();
+
+            const halfSize = bounds.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+            const position = center.clone();
+            if (Math.abs(side.x) > Math.abs(side.z)) {
+                position.x += Math.sign(side.x) * (halfSize.x + 0.02);
+            } else {
+                position.z += Math.sign(side.z) * (halfSize.z + 0.02);
+            }
+
+            const label = document.createElement("div");
+            label.className = "project-box-label";
+            label.textContent = text;
+            const labelObject = new CSS2DObject(label);
+            labelObject.position.copy(position);
+            scene.add(labelObject);
+            return labelObject;
+        }
+
+        function normalizeProjectName(name) {
+            return name
+                .toLowerCase()
+                .replace(/\s*\([^)]*\)/g, "")
+                .replace(/[^a-z0-9]/g, "");
+        }
+
+        function findOfficeProject(name) {
+            const normalized = normalizeProjectName(name);
+            return officeProjects.find((project) =>
+                normalizeProjectName(project.title) === normalized
+            );
+        }
+
+        function renderOfficeProject(project) {
+            projectFile.replaceChildren();
+            projectFile.classList.remove("experience-dossier");
+
+            const header = document.createElement("header");
+            const heading = document.createElement("div");
+            heading.innerHTML = `
+                <p class="project-kicker">CONFIDENTIAL // PROJECT DOSSIER</p>
+                <h2></h2>
+                <p class="project-meta">FILE NO. ${project.id.toUpperCase()} • STATUS: ARCHIVED</p>
+            `;
+            heading.querySelector("h2").textContent = project.title;
+
+            const actions = document.createElement("div");
+            actions.className = "project-actions";
+            const github = document.createElement("a");
+            github.className = "project-github";
+            github.href = project.github;
+            github.target = "_blank";
+            github.rel = "noopener noreferrer";
+            github.textContent = "View GitHub";
+
+            const close = document.createElement("button");
+            close.type = "button";
+            close.textContent = "Close file ×";
+            close.addEventListener("click", closeOfficeProject);
+            actions.append(github, close);
+            header.append(heading, actions);
+
+            const content = document.createElement("div");
+            content.className = "project-content";
+
+            const media = project.video
+                ? document.createElement("video")
+                : document.createElement("img");
+            media.className = "project-media";
+            media.src = project.video || project.image;
+            if (project.video) {
+                media.controls = true;
+                media.muted = true;
+                media.playsInline = true;
+            } else {
+                media.alt = project.title;
+            }
+
+            const details = document.createElement("div");
+            const description = document.createElement("p");
+            description.className = "project-description";
+            description.textContent = project.description;
+
+            const technologies = document.createElement("section");
+            technologies.className = "project-tech";
+            const techHeading = document.createElement("h3");
+            techHeading.textContent = "Languages / Technologies";
+            const techList = document.createElement("ul");
+            project.technologies.forEach((technology) => {
+                const item = document.createElement("li");
+                item.textContent = technology;
+                techList.appendChild(item);
+            });
+            technologies.append(techHeading, techList);
+            details.append(description, technologies);
+            content.append(media, details);
+
+            const footer = document.createElement("footer");
+            footer.innerHTML =
+                "<span>END OF PROJECT SUMMARY</span><span>INVESTIGATION STATUS: ONGOING</span>";
+
+            projectFile.append(header, content, footer);
+        }
+
+        function renderOfficeExperience() {
+            projectFile.replaceChildren();
+            projectFile.classList.add("experience-dossier");
+
+            const header = document.createElement("header");
+            const heading = document.createElement("div");
+            heading.innerHTML = `
+                <p class="project-kicker">CONFIDENTIAL // EXPERIENCE DOSSIER</p>
+                <h2>Professional Experience</h2>
+                <p class="project-meta">FILE NO. CL-EXP-001 • STATUS: OPEN</p>
+            `;
+
+            const actions = document.createElement("div");
+            actions.className = "project-actions";
+            const close = document.createElement("button");
+            close.type = "button";
+            close.textContent = "Close file ×";
+            close.addEventListener("click", closeOfficeProject);
+            actions.appendChild(close);
+            header.append(heading, actions);
+
+            const content = document.createElement("div");
+            officeExperience.forEach((entry, index) => {
+                const card = document.createElement("section");
+                card.className = "experience-entry";
+                const image = document.createElement("img");
+                image.src = entry.image;
+                image.alt = "";
+                const details = document.createElement("div");
+                const title = document.createElement("h3");
+                title.textContent = entry.title;
+                title.dataset.record =
+                    `${String(index + 1).padStart(2, "0")} / EXPERIENCE`;
+                const description = document.createElement("p");
+                description.textContent = entry.description;
+                details.append(title, description);
+                card.append(image, details);
+                content.appendChild(card);
+            });
+
+            const footer = document.createElement("footer");
+            footer.innerHTML =
+                "<span>END OF EXPERIENCE SUMMARY</span><span>INVESTIGATION STATUS: ONGOING</span>";
+            projectFile.append(header, content, footer);
+        }
+
+        function openOfficeExperience(clickedLocker) {
+            projectReturnState = {
+                position: camera.position.clone(),
+                quaternion: camera.quaternion.clone(),
+                computerViewActive,
+                computerVisible: computerView.style.display === "block",
+                evidenceVisible: evidenceView.style.display === "grid",
+                wasLocked: controls.isLocked
+            };
+
+            controls.unlock();
+            computerViewActive = true;
+            computerView.style.display = "none";
+            evidenceView.style.display = "none";
+            evidenceView.setAttribute("aria-hidden", "true");
+            projectOverlay.style.display = "none";
+
+            startCameraTransition(
+                clickedLocker,
+                2.4,
+                () => {
+                    renderOfficeExperience();
+                    projectOverlay.style.display = "grid";
+                    projectOverlay.setAttribute("aria-hidden", "false");
+                    setUiCursor(true);
+                },
+                {
+                    ignoreObjects: [
+                        ...experienceLockerObjects,
+                        projectShelfObject
+                    ].filter(Boolean)
+                }
+            );
+        }
+
+        function openOfficeProject(project, clickedBox = null) {
+            if (!project) return;
+
+            const boxTarget = clickedBox
+                ? projectBoxTargets.find((target) => target.object === clickedBox)
+                : projectBoxTargets.find((target) => target.project === project);
+            const focusObject = boxTarget?.object || projectShelfObject;
+
+            projectReturnState = {
+                position: camera.position.clone(),
+                quaternion: camera.quaternion.clone(),
+                computerViewActive,
+                computerVisible: computerView.style.display === "block",
+                evidenceVisible: evidenceView.style.display === "grid",
+                wasLocked: controls.isLocked
+            };
+
+            controls.unlock();
+            computerViewActive = true;
+            computerView.style.display = "none";
+            evidenceView.style.display = "none";
+            evidenceView.setAttribute("aria-hidden", "true");
+            projectOverlay.style.display = "none";
+
+            startCameraTransition(
+                focusObject,
+                2.4,
+                () => {
+                    renderOfficeProject(project);
+                    projectOverlay.style.display = "grid";
+                    projectOverlay.setAttribute("aria-hidden", "false");
+                    setUiCursor(true);
+                },
+                {
+                    waypoints: projectReturnState.evidenceVisible
+                        || projectReturnState.computerVisible
+                        ? [computerAnchorPosition].filter(Boolean)
+                        : [],
+                    ignoreObjects: [
+                        focusObject,
+                        projectShelfObject,
+                        computerMonitorObject
+                    ].filter(Boolean)
+                }
+            );
+        }
+
+        function closeOfficeProject() {
+            if (!projectReturnState) return;
+
+            const returnState = projectReturnState;
+            projectReturnState = null;
+            cameraTransition = null;
+            projectOverlay.style.display = "none";
+            projectOverlay.setAttribute("aria-hidden", "true");
+
+            camera.position.copy(returnState.position);
+            camera.quaternion.copy(returnState.quaternion);
+            computerViewActive = returnState.computerViewActive;
+            computerView.style.display = returnState.computerVisible ? "block" : "none";
+            evidenceView.style.display = returnState.evidenceVisible ? "grid" : "none";
+            evidenceView.setAttribute(
+                "aria-hidden",
+                returnState.evidenceVisible ? "false" : "true"
+            );
+
+            if (returnState.wasLocked) {
+                controls.lock();
+            }
+            setUiCursor(!returnState.wasLocked || returnState.evidenceVisible || returnState.computerVisible);
+        }
+
+        renderer.domElement.addEventListener("click", (event) => {
+
+            if (
+                deskInteractables.length
+                || computerInteractables.length
+                || paperStackPrompt.length
+                || paperStackAbout.length
+                || projectBoxObjects.length
+                || experienceLockerObjects.length
+            ) {
+                const bounds = renderer.domElement.getBoundingClientRect();
+
+                if (controls.isLocked) {
+                    pointer.set(0, 0);
+                } else {
+                    pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+                    pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+                }
+
+                interactionRay.setFromCamera(pointer, camera);
+
+                const lockerHit = interactionRay
+                    .intersectObjects(experienceLockerObjects, true)[0];
+                if (lockerHit) {
+                    openOfficeExperience(lockerHit.object);
+                    return;
+                }
+
+                const projectHit = interactionRay
+                    .intersectObjects(projectBoxObjects, true)[0];
+
+                if (projectHit) {
+                    const boxTarget = projectBoxTargets.reduce(
+                        (nearest, target) =>
+                            !nearest
+                                || target.center.distanceToSquared(projectHit.point)
+                                    < nearest.center.distanceToSquared(projectHit.point)
+                                ? target
+                                : nearest,
+                        null
+                    );
+                    if (boxTarget?.project) {
+                        openOfficeProject(
+                            boxTarget.project,
+                            boxTarget.object
+                        );
+                    }
+                    return;
+                }
+
+                const computerHit = interactionRay
+                    .intersectObjects(computerInteractables, true)[0];
+
+                if (computerHit) {
+                    enterComputerView(computerHit.object);
+                    return;
+                }
+
+                if (interactionRay.intersectObjects(paperStackPrompt, true).length) {
+                    deskPrompt.style.display = "block";
+                    controls.unlock();
+                    setUiCursor(true);
+                    return;
+                }
+
+                if (interactionRay.intersectObjects(paperStackAbout, true).length) {
+                    window.location.href = "Portfolio-about.html";
+                    return;
+                }
+
+                // if (interactionRay.intersectObjects(deskInteractables, true).length) {
+                //     deskPrompt.style.display = "block";
+                //     controls.unlock();
+                //     setUiCursor(true);
+                //     return;
+                // }
+            }
+
+            if (!controls.isLocked) controls.lock();
+
+        });
+
+        document.addEventListener("keydown", (event) => {
+
+            keys.add(event.code);
+
+        });
+
+        document.addEventListener("keyup", (event) => {
+
+            keys.delete(event.code);
+
+        });
+
+        document.getElementById("close-desk-prompt").addEventListener("click", () => {
+            deskPrompt.style.display = "none";
+            controls.lock();
+            setUiCursor(false);
+        });
+
+        document.getElementById("view-portfolio").addEventListener("click", () => {
+            window.location.href = "Portfolio.html";
+        });
+
+        document.getElementById("exit-computer").addEventListener("click", exitComputerView);
+
+        document.getElementById("exit-evidence").addEventListener("click", () => {
+            evidenceView.style.display = "none";
+            evidenceView.setAttribute("aria-hidden", "true");
+            evidenceView.style.pointerEvents = "none";
+            computerView.style.display = "block";
+            setUiCursor(true);
+        });
+
+    </script>
+
+</body>
+</html>

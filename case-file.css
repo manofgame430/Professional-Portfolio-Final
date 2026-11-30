@@ -1,0 +1,390 @@
+/* =========================================
+   DETECTIVE CASE FILE
+   ========================================= */
+
+body.case-file-active {
+    overflow: hidden !important;
+}
+
+/* Darkened background */
+body.case-file-active::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(30, 23, 18, 0.68),
+            rgba(5, 6, 8, 0.94)
+        ),
+        rgba(5, 6, 8, 0.88);
+
+    backdrop-filter: blur(5px);
+    animation: caseFileBackdrop 220ms ease-out both;
+}
+
+/* Main case file */
+#About.about-me.case-file-open {
+    --case-paper: #e9dfc8;
+    --case-ink: #292820;
+    --case-muted: #68604f;
+    --case-accent: #a64225;
+
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    z-index: 1000 !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 1.1rem;
+
+    width: min(960px, calc(100vw - 2rem)) !important;
+    max-height: min(90vh, 860px);
+    max-height: min(90dvh, 860px);
+
+    margin: 0 !important;
+    padding: clamp(1.2rem, 4vw, 2.8rem) !important;
+
+    overflow: auto;
+
+    color: var(--case-ink) !important;
+    text-align: left !important;
+
+    background-color: var(--case-paper) !important;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.20),
+            rgba(255, 255, 255, 0.04)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 27px,
+            rgba(66, 57, 42, 0.075) 28px,
+            transparent 29px
+        );
+
+    border: 1px solid rgba(65, 52, 35, 0.55);
+    outline: 7px solid rgba(233, 223, 200, 0.10);
+
+    box-shadow:
+        0 28px 90px rgba(0, 0, 0, 0.65),
+        0 3px 8px rgba(0, 0, 0, 0.25),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+
+    transform: translate(-50%, -50%) rotate(-0.35deg);
+    isolation: isolate;
+
+    animation: caseFileRise 360ms
+        cubic-bezier(.2, .75, .25, 1) both;
+}
+
+/* Header and footer span the entire dossier */
+#About.case-file-open .case-file-header,
+#About.case-file-open .case-file-footer {
+    grid-column: 1 / -1;
+}
+
+/* Header */
+.case-file-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    padding: 0 0 1.2rem;
+
+    border-bottom: 2px solid var(--case-ink);
+}
+
+.case-file-kicker,
+.case-file-meta,
+.case-file-stamp,
+.case-file-footer,
+.case-file-close {
+    font-family: "Courier New", Courier, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+}
+
+.case-file-kicker {
+    margin: 0 0 0.45rem;
+
+    color: var(--case-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.case-file-title {
+    margin: 0;
+
+    color: var(--case-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.45rem, 3.5vw, 2.4rem);
+
+    line-height: 1.05;
+    letter-spacing: 0.015em;
+}
+
+.case-file-meta {
+    margin: 0.6rem 0 0;
+
+    color: var(--case-muted);
+    font-size: 0.65rem;
+}
+
+/* Header actions */
+.case-file-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.9rem;
+
+    flex-shrink: 0;
+}
+
+/* Archive stamp */
+.case-file-stamp {
+    display: inline-block;
+    padding: 0.35rem 0.55rem;
+
+    color: var(--case-accent);
+    border: 2px solid currentColor;
+
+    font-size: 0.68rem;
+    font-weight: 800;
+
+    transform: rotate(5deg);
+}
+
+/* Close button */
+.case-file-close {
+    padding: 0.65rem 0.8rem;
+
+    color: #f5eee0;
+    background: #27251f;
+    border: 1px solid #27251f;
+
+    cursor: pointer;
+    font-size: 0.67rem;
+
+    transition:
+        color 160ms ease,
+        background 160ms ease,
+        transform 160ms ease;
+}
+
+.case-file-close:hover {
+    color: white;
+    background: var(--case-accent);
+    border-color: var(--case-accent);
+    transform: translateY(-2px);
+}
+
+/* Individual information cards */
+#About.case-file-open > .about-card {
+    position: relative;
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 1.1rem 1.15rem 1.2rem !important;
+
+    color: var(--case-ink) !important;
+    text-align: left !important;
+
+    background: rgba(255, 252, 241, 0.52) !important;
+
+    border: 1px solid rgba(67, 55, 38, 0.22) !important;
+    border-left: 4px solid var(--case-accent) !important;
+
+    box-shadow: 2px 3px 7px rgba(58, 47, 31, 0.08);
+}
+
+/* First card takes the entire row */
+#About.case-file-open > .about-card:first-of-type {
+    grid-column: 1 / -1;
+}
+
+/* Investigation section labels */
+#About.case-file-open > .about-card::before {
+    display: block;
+    margin-bottom: 0.55rem;
+
+    color: var(--case-accent);
+
+    font: 700 0.62rem/1.2
+        "Courier New", Courier, monospace;
+
+    letter-spacing: 0.12em;
+}
+
+#About.case-file-open > .about-card:nth-of-type(1)::before {
+    content: "01 / SUBJECT BACKGROUND";
+}
+
+#About.case-file-open > .about-card:nth-of-type(2)::before {
+    content: "02 / AREAS OF INTEREST";
+}
+
+#About.case-file-open > .about-card:nth-of-type(3)::before {
+    content: "03 / PERSONAL MISSION";
+}
+
+/* Card headings */
+#About.case-file-open > .about-card h1 {
+    margin: 0 0 0.65rem !important;
+
+    color: var(--case-ink) !important;
+
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(1.15rem, 2.3vw, 1.55rem) !important;
+
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+}
+
+/* Card paragraphs */
+#About.case-file-open > .about-card p {
+    margin: 0 !important;
+
+    color: #39362e !important;
+
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(0.9rem, 1.5vw, 1rem) !important;
+
+    line-height: 1.65 !important;
+}
+
+#About.case-file-open > .about-card a {
+    color: var(--case-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+#About.case-file-open > .about-card a:hover {
+    color: #71301d;
+}
+
+/* Footer */
+.case-file-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding-top: 0.8rem;
+
+    color: var(--case-muted);
+    border-top: 1px solid rgba(41, 40, 32, 0.55);
+
+    font-size: 0.62rem;
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes caseFileBackdrop {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes caseFileRise {
+    from {
+        opacity: 0;
+        transform:
+            translate(-50%, calc(-50% + 24px))
+            rotate(-0.8deg)
+            scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            rotate(-0.35deg)
+            scale(1);
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 640px) {
+
+    #About.about-me.case-file-open {
+        grid-template-columns: minmax(0, 1fr);
+
+        width: calc(100vw - 1rem) !important;
+
+        max-height: 94vh;
+        max-height: 94dvh;
+
+        padding: 1rem !important;
+
+        transform: translate(-50%, -50%);
+        animation-name: caseFileRiseMobile;
+    }
+
+    #About.case-file-open > .about-card:first-of-type {
+        grid-column: auto;
+    }
+
+    .case-file-header {
+        gap: 0.75rem;
+    }
+
+    .case-file-actions {
+        gap: 0.65rem;
+    }
+
+    .case-file-stamp {
+        font-size: 0.55rem;
+    }
+
+    .case-file-close {
+        padding: 0.55rem 0.6rem;
+        font-size: 0.58rem;
+    }
+
+    .case-file-footer {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+}
+
+@keyframes caseFileRiseMobile {
+    from {
+        opacity: 0;
+        transform:
+            translate(-50%, calc(-50% + 18px));
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body.case-file-active::before,
+    #About.about-me.case-file-open {
+        animation: none !important;
+    }
+
+    .case-file-close {
+        transition: none;
+    }
+}
