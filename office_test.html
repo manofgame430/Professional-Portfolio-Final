@@ -2118,6 +2118,7 @@
         });
 
         document.getElementById("view-portfolio").addEventListener("click", () => {
+            sessionStorage.setItem("skipPortfolioIntro", "true");
             window.location.href = "index.html";
         });
 

@@ -248,7 +248,7 @@
        FINISH INTRO
        ----------------------------------------- */
 
-    function finishIntro() {
+    function finishIntro(skipAnimation = false) {
     if (introFinished) {
         return;
     }
@@ -261,10 +261,15 @@
         new CustomEvent("portfolio:intro-complete")
     );
 
-    window.setTimeout(() => {
+    if (skipAnimation) {
         intro.hidden = true;
         intro.setAttribute("aria-hidden", "true");
-    }, 1450);
+    } else {
+        window.setTimeout(() => {
+            intro.hidden = true;
+            intro.setAttribute("aria-hidden", "true");
+        }, 1450);
+    }
 }
 
 
@@ -355,6 +360,12 @@
      * restrictions and gives the visitor control.
      */
 
-    reveal(enterButton);
+    if (sessionStorage.getItem("skipPortfolioIntro") === "true") {
+        sessionStorage.removeItem("skipPortfolioIntro");
+        startMusic();
+        finishIntro(true);
+    } else {
+        reveal(enterButton);
+    }
 
 })();
