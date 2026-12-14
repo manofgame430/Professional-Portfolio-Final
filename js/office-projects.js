@@ -1,6 +1,6 @@
 export const officeProjects = [
     // Optional boxName maps a project to an exact GLTF mesh name.
-    // Projects without it are assigned to available boxes from top to bottom.
+    // Projects without it are assigned to available shelf boxes from top to bottom.
     {
         id: "smart-file-organizer",
         title: "Smart File Organizer",
@@ -48,5 +48,21 @@ export const officeProjects = [
         description: "My very first Unit Project that I did during my time at Base Camp Coding Academy. It is a Python text-based dungeon crawler with an attack system that takes into account stats and your equipped weapon in order to determine your chance to hit. The game features 5 unique enemies and a boss enemy that can do special moves that increase his stats. The navigation uses a graph data system to determine where the player is and if they have visited the room before. It also includes a saving and loading system that allows you to save your game along with using the pygame module to add music and sound effects to the game.",
         technologies: ["Python", "Pygame module (community version)", "Git"],
         github: "https://github.com/manofgame430/Delvin-in-dungeon"
+    },
+    {
+        id: "3D Detective Office",
+        title: "3D Detective Office",
+        image: "Images/Project_images/Office.png",
+        description: "This is one of my most complex projects to date. It was also my first time ever messing with 3D modeling and playable websites ever. The project was mostly meant to offer a unique way to display my portfolio that encompasses who I am, and eventually I landed on an interactive 3D environment that would display my enthusiasm and give whoever laid eyes on it a feel for what I would be capable of when given a task to complete. This room that you are standing in/seeing right now has taught me so much about web development that I wouldn't have learned otherwise if I had just followed a standard curriculum, thus, making it, in my opinion at least, one of my most fun and creative projects to date.",
+        technologies: ["Python", "Javascript", "Phaser", "HTML", "CSS", "Blender"],
+        github: "https://github.com/manofgame430/Professional-Portfolio-Final"   
+    },
+    {
+        id: "INFAMOUS",
+        title: "INFAMOUS",
+        image: "Images/Project_images/Infamous.png",
+        description: "INFAMOUS is a gacha game RPG taking inspiration from the likes of Arknights, Cookie Run Kingdom, and Limbus Company with most of the combat mechanics on the website being based on those found in the last game on that list. This website was one of my first major projects that was mostly made with Django and also one of the few that used large amounts of AI in its creation. Throughout the creation of this program, I was reminded about the importance of a clear, concise, and efficient plan, as this was one of the main problems that I faced during development that was eventually resolved. One of the most valuable skills this project taught me is UI/UX design, as during development I found myself thinking of more and more ways to improve navigation on my website.",
+        technologies: ["Python", "Javascript", "HTML", "CSS", "Django", "PostgreSQL", "ChatGPT", "Github Copilot"],
+        github: "https://github.com/manofgame430/INFAMOUS" 
     }
 ];

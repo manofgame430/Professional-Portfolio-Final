@@ -966,7 +966,22 @@
 
                 office.updateMatrixWorld(true);
 
+                const getProjectShelfAncestor = (object) => {
+                    let ancestor = object.parent;
+                    while (ancestor) {
+                        if (/shelf|slelf|bookcase|rack/i.test(ancestor.name)) {
+                            return ancestor;
+                        }
+                        ancestor = ancestor.parent;
+                    }
+                    return null;
+                };
+
                 office.traverse((object) => {
+
+                    if (/shelf|slelf|bookcase|rack/i.test(object.name)) {
+                        projectShelfObject = object;
+                    }
 
                     if (!object.isMesh) return;
 
@@ -980,13 +995,10 @@
                         evidenceBoardObject = object;
                     }
 
-                    if (/shelf|bookcase|rack/i.test(object.name)) {
-                        projectShelfObject = object;
-                    }
-
                     if (
                         /box|crate|storage|project.?case/i.test(object.name)
                         && !/locker|filing.?cabinet/i.test(object.name)
+                        && getProjectShelfAncestor(object)
                     ) {
                         projectBoxObjects.push(object);
                     }
@@ -1231,11 +1243,21 @@
                     const project = target.project;
                     if (!project) return;
 
+                    const shelf = getProjectShelfAncestor(target.object);
+                    const shelfFront = new THREE.Vector3(0, 0, 1)
+                        .applyQuaternion(
+                            shelf.getWorldQuaternion(new THREE.Quaternion())
+                        );
+                    const directionToRoom = center.clone().sub(target.center);
+                    if (shelfFront.dot(directionToRoom) < 0) {
+                        shelfFront.negate();
+                    }
+
                     projectBoxLabels.push(
                         addObjectSideLabel(
                             target.object,
                             project.title,
-                            computerAnchorPosition
+                            target.center.clone().add(shelfFront)
                         )
                     );
                 });

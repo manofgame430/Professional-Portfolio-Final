@@ -18,6 +18,7 @@ let skills = [
     ["PostgreSQL", "PostgreSQL.png"],
     ["ChatGPT", "ChatGPT-Logo.png"],
     ["Github Copilot", "Copilot.webp"],
+    ["Blender", "Blender.webp"]
 ];
 
 export function createPortfolioIcosahedron({
