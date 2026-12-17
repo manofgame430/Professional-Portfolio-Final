@@ -15,16 +15,19 @@
 
         html, body {
             width: 100%;
-            height: 100%;
+            height: 100vh;
+            height: 100dvh;
             overflow: hidden;
             background: #101010;
             cursor: default;
         }
 
         #office-canvas {
-            position: relative;
+            position: fixed;
+            inset: 0;
             width: 100%;
-            height: 100%;
+            height: 100vh;
+            height: 100dvh;
         }
 
         #office-canvas canvas {
@@ -58,6 +61,139 @@
             letter-spacing: 0.02em;
             pointer-events: none;
             text-shadow: 0 1px 3px #000;
+        }
+
+        #interaction-hint {
+            position: fixed;
+            right: max(1rem, env(safe-area-inset-right));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 2;
+            max-width: min(70vw, 24rem);
+            padding: 0.55rem 0.75rem;
+            color: rgba(255, 239, 218, 0.8);
+            background: rgba(16, 16, 16, 0.58);
+            border: 1px solid rgba(255, 207, 145, 0.25);
+            font: 0.72rem/1.6 "Courier New", Courier, monospace;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+            text-shadow: 0 1px 3px #000;
+        }
+
+        #office-audio-toggle {
+            position: fixed;
+            top: max(0.75rem, env(safe-area-inset-top));
+            left: max(0.75rem, env(safe-area-inset-left));
+            z-index: 20;
+            min-height: 44px;
+            padding: 0.65rem 0.9rem;
+            color: #ffcf91;
+            background: rgba(16, 16, 16, 0.82);
+            border: 1px solid rgba(255, 207, 145, 0.45);
+            font: 700 0.7rem "Courier New", Courier, monospace;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+        }
+
+        #office-audio-toggle:hover,
+        #office-audio-toggle:focus-visible {
+            color: #101010;
+            background: #ff6e00;
+            outline: 2px solid #ffcf91;
+            outline-offset: 2px;
+        }
+
+        #mobile-navigation {
+            position: fixed;
+            left: max(0.75rem, env(safe-area-inset-left));
+            bottom: max(0.75rem, env(safe-area-inset-bottom));
+            z-index: 2;
+            display: none;
+            grid-template: repeat(2, 3rem) / repeat(3, 3rem);
+            gap: 0.25rem;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #mobile-navigation button {
+            display: grid;
+            place-items: center;
+            min-width: 3rem;
+            min-height: 3rem;
+            color: #ffcf91;
+            background: rgba(16, 16, 16, 0.78);
+            border: 1px solid rgba(255, 207, 145, 0.45);
+            border-radius: 0.4rem;
+            font-size: 1.15rem;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #mobile-navigation [data-key="KeyW"] {
+            grid-area: 1 / 2;
+        }
+
+        #mobile-navigation [data-key="KeyA"] {
+            grid-area: 2 / 1;
+        }
+
+        #mobile-navigation [data-key="KeyS"] {
+            grid-area: 2 / 2;
+        }
+
+        #mobile-navigation [data-key="KeyD"] {
+            grid-area: 2 / 3;
+        }
+
+        #touch-hint {
+            position: fixed;
+            right: max(0.75rem, env(safe-area-inset-right));
+            bottom: max(0.75rem, env(safe-area-inset-bottom));
+            z-index: 2;
+            display: none;
+            padding: 0.5rem 0.65rem;
+            color: rgba(255, 239, 218, 0.8);
+            background: rgba(16, 16, 16, 0.58);
+            border: 1px solid rgba(255, 207, 145, 0.25);
+            font: 0.68rem/1.4 "Courier New", Courier, monospace;
+            pointer-events: none;
+            text-shadow: 0 1px 3px #000;
+        }
+
+        #orientation-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: none;
+            place-items: center;
+            padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem;
+            color: #f1e7d2;
+            background: #101010;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #orientation-gate section {
+            width: min(100%, 24rem);
+        }
+
+        #orientation-gate h1 {
+            margin-bottom: 0.75rem;
+            color: #ff6e00;
+            font-size: clamp(1.4rem, 6vw, 2rem);
+        }
+
+        #orientation-gate p {
+            line-height: 1.5;
+        }
+
+        #orientation-gate button {
+            min-height: 44px;
+            margin-top: 1.25rem;
+            padding: 0.7rem 1rem;
+            color: #101010;
+            background: #ff6e00;
+            border: 0;
+            font-weight: 700;
         }
 
         #look-cursor {
@@ -141,6 +277,22 @@
         #computer-screen canvas {
             width: 100%;
             height: 100%;
+        }
+
+        #skill-view-hint {
+            position: absolute;
+            left: max(1rem, env(safe-area-inset-left));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 4;
+            max-width: min(70vw, 24rem);
+            padding: 0.55rem 0.75rem;
+            color: rgba(255, 239, 218, 0.85);
+            background: rgba(16, 16, 16, 0.78);
+            border: 1px solid rgba(255, 207, 145, 0.35);
+            font: 0.72rem/1.6 "Courier New", Courier, monospace;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+            text-shadow: 0 1px 3px #000;
         }
 
         #computer-screen .skill-label {
@@ -413,6 +565,157 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        .touch-device #office-canvas {
+            touch-action: none;
+        }
+
+        .touch-device #mobile-navigation,
+        .touch-device #touch-hint {
+            display: grid;
+        }
+
+        .touch-device #office-controls,
+        .touch-device #look-cursor {
+            display: none !important;
+        }
+
+        .touch-device #interaction-hint {
+            right: max(0.75rem, env(safe-area-inset-right));
+            bottom: max(4.75rem, calc(env(safe-area-inset-bottom) + 3.75rem));
+            max-width: min(70vw, 24rem);
+        }
+
+        .touch-device #touch-hint .landscape-controls {
+            display: none;
+        }
+
+        @media (orientation: landscape) {
+            .touch-device #mobile-navigation {
+                display: none;
+            }
+
+            .touch-device #touch-hint .portrait-controls {
+                display: none;
+            }
+
+            .touch-device #touch-hint .landscape-controls {
+                display: block;
+            }
+        }
+
+        @media (orientation: portrait) {
+            .touch-device #interaction-hint {
+                top: max(0.75rem, env(safe-area-inset-top));
+                right: auto;
+                bottom: auto;
+                left: max(0.75rem, env(safe-area-inset-left));
+            }
+
+            .touch-device #office-audio-toggle {
+                top: calc(max(0.75rem, env(safe-area-inset-top)) + 5.25rem);
+            }
+        }
+
+        @media (max-width: 900px) and (orientation: portrait) {
+            body.touch-device:not(.allow-portrait) #orientation-gate {
+                display: grid;
+            }
+        }
+
+        @media (max-width: 900px), (orientation: landscape) and (max-height: 600px) {
+            #desk-prompt {
+                width: min(calc(100vw - 2rem), 26rem);
+                max-height: calc(100dvh - 2rem);
+                overflow: auto;
+                padding: 1.25rem;
+                line-height: 1.5;
+            }
+
+            #desk-prompt button,
+            #exit-computer,
+            #exit-evidence,
+            #project-file button,
+            #project-file .project-github {
+                min-height: 44px;
+            }
+
+            #computer-screen {
+                position: absolute;
+                inset: 3.5rem 0.5rem max(3.25rem, calc(env(safe-area-inset-bottom) + 2.5rem));
+                width: auto;
+                height: auto;
+                margin: 0;
+            }
+
+            #skill-view-hint {
+                left: max(0.5rem, env(safe-area-inset-left));
+                bottom: max(0.5rem, env(safe-area-inset-bottom));
+                max-width: 90vw;
+                font-size: clamp(0.65rem, 2.1vw, 0.72rem);
+            }
+
+            #exit-computer {
+                top: max(0.4rem, env(safe-area-inset-top));
+                right: max(0.4rem, env(safe-area-inset-right));
+            }
+
+            #evidence-view {
+                padding: 2vh 2vw;
+                overflow: hidden;
+            }
+
+            #evidence-board {
+                width: 96vw;
+                height: 92vh;
+                height: 92dvh;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-auto-rows: max-content;
+                align-content: start;
+                gap: clamp(0.5rem, 1.5vmin, 1rem);
+                padding: max(12vh, 3.25rem) 2vw 2vh;
+                border-width: 0.75vw;
+            }
+
+            .evidence-note {
+                min-width: 0;
+                min-height: max-content;
+                padding: clamp(0.6rem, 1.8vmin, 1rem);
+                font-size: clamp(0.82rem, 2.1vmin, 1rem);
+                line-height: 1.35;
+                overflow-wrap: anywhere;
+            }
+
+            #exit-evidence {
+                top: max(0.4rem, env(safe-area-inset-top));
+                right: max(0.4rem, env(safe-area-inset-right));
+            }
+
+            #project-overlay {
+                padding: max(0.5rem, env(safe-area-inset-top))
+                    max(0.5rem, env(safe-area-inset-right))
+                    max(0.5rem, env(safe-area-inset-bottom))
+                    max(0.5rem, env(safe-area-inset-left));
+            }
+
+            #project-file {
+                width: 100%;
+                max-height: calc(100dvh - 1rem);
+                padding: clamp(0.9rem, 4vw, 1.4rem);
+            }
+
+            #project-file header,
+            #project-file footer,
+            #project-file .project-actions {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #evidence-board {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 
     <script type="importmap">
@@ -428,6 +731,14 @@
 <body>
 
     <div id="office-canvas"></div>
+    <button
+        id="office-audio-toggle"
+        type="button"
+        aria-label="Play office music"
+        aria-pressed="false"
+    >
+        MUSIC: OFF
+    </button>
     <div id="look-cursor" aria-hidden="true"></div>
     <aside id="office-controls" aria-label="Office controls">
         WASD — Walk<br>
@@ -435,6 +746,26 @@
         Click — Interact<br>
         ESC — Unlock mouse
     </aside>
+    <aside id="interaction-hint" aria-label="Interaction hint">
+        Anything with a label or orange indicator on or above it is interactive.
+    </aside>
+    <nav id="mobile-navigation" aria-label="Touch movement controls">
+        <button type="button" data-key="KeyW" aria-label="Walk forward">↑</button>
+        <button type="button" data-key="KeyA" aria-label="Walk left">←</button>
+        <button type="button" data-key="KeyS" aria-label="Walk backward">↓</button>
+        <button type="button" data-key="KeyD" aria-label="Walk right">→</button>
+    </nav>
+    <aside id="touch-hint" aria-hidden="true">
+        <span class="portrait-controls">DRAG TO LOOK<br>HOLD ARROWS TO WALK</span>
+        <span class="landscape-controls">DRAG LEFT TO WALK<br>DRAG RIGHT TO LOOK</span>
+    </aside>
+    <div id="orientation-gate" role="dialog" aria-modal="true" aria-labelledby="orientation-title">
+        <section>
+            <h1 id="orientation-title">Turn your phone sideways</h1>
+            <p id="orientation-message">The 3D office is designed for landscape. Rotate your device or enable landscape mode to explore.</p>
+            <button id="orientation-action" type="button">Enable landscape</button>
+        </section>
+    </div>
 
     <div id="loading-message">
         Loading office...
@@ -448,6 +779,9 @@
 
     <div id="computer-view" role="dialog" aria-modal="true">
         <div id="computer-screen"></div>
+        <aside id="skill-view-hint" aria-label="Skill view instructions">
+            Tap or click a skill icon to see its projects.
+        </aside>
         <button id="exit-computer" type="button">Return to office</button>
     </div>
 
@@ -487,24 +821,88 @@
             "./js/office-experience.js";
 
         const music = document.getElementById("office-music");
+        const musicToggle = document.getElementById("office-audio-toggle");
         const musicShouldPlay =
             sessionStorage.getItem("officeMusicPlaying") !== "false";
         const musicTime = Number(
             sessionStorage.getItem("officeMusicTime") || 0
         );
+        let audioControlUsed = false;
 
         music.currentTime = musicTime;
 
+        function updateMusicToggle() {
+            const isPlaying = !music.paused;
+
+            musicToggle.textContent =
+                `MUSIC: ${isPlaying ? "ON" : "OFF"}`;
+
+            musicToggle.setAttribute(
+                "aria-label",
+                isPlaying ? "Pause office music" : "Play office music"
+            );
+
+            musicToggle.setAttribute(
+                "aria-pressed",
+                String(isPlaying)
+            );
+        }
+
+        music.addEventListener("play", () => {
+            sessionStorage.setItem("officeMusicPlaying", "true");
+            updateMusicToggle();
+        });
+
+        music.addEventListener("pause", () => {
+            sessionStorage.setItem("officeMusicPlaying", "false");
+            updateMusicToggle();
+        });
+
+        musicToggle.addEventListener("click", async () => {
+            audioControlUsed = true;
+
+            if (!music.paused) {
+                music.pause();
+                return;
+            }
+
+            try {
+                await music.play();
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    console.warn("Office music could not start:", error);
+                }
+                updateMusicToggle();
+            }
+        });
+
+        updateMusicToggle();
+
         if (musicShouldPlay) {
             music.play().catch(() => {
-                const resumeMusic = () => {
-                    music.play().catch(() => {});
+                if (
+                    audioControlUsed
+                    || sessionStorage.getItem("officeMusicPlaying") === "false"
+                ) {
+                    return;
+                }
+
+                const resumeMusic = (event) => {
                     document.removeEventListener("pointerdown", resumeMusic);
                     document.removeEventListener("keydown", resumeMusic);
+
+                    if (event.target === musicToggle) return;
+
+                    music.play().catch((error) => {
+                        if (error.name !== "AbortError") {
+                            console.warn("Office music could not start:", error);
+                        }
+                        updateMusicToggle();
+                    });
                 };
 
-                document.addEventListener("pointerdown", resumeMusic, { once: true });
-                document.addEventListener("keydown", resumeMusic, { once: true });
+                document.addEventListener("pointerdown", resumeMusic);
+                document.addEventListener("keydown", resumeMusic);
             });
         }
 
@@ -586,7 +984,59 @@
             camera,
             renderer.domElement
         );
+        const touchDevice = navigator.maxTouchPoints > 0
+            || window.matchMedia("(pointer: coarse)").matches;
         const lookCursor = document.getElementById("look-cursor");
+        const orientationAction = document.getElementById("orientation-action");
+        const orientationMessage = document.getElementById("orientation-message");
+
+        if (touchDevice) {
+            document.body.classList.add("touch-device");
+        }
+
+        orientationAction.addEventListener("click", async () => {
+            if (orientationAction.dataset.action === "continue") {
+                document.body.classList.add("allow-portrait");
+                return;
+            }
+
+            try {
+                if (
+                    !document.fullscreenElement
+                    && typeof document.documentElement.requestFullscreen === "function"
+                ) {
+                    await document.documentElement.requestFullscreen();
+                }
+
+                if (typeof screen.orientation?.lock !== "function") {
+                    throw new Error("Landscape orientation locking is unavailable.");
+                }
+
+                await screen.orientation.lock("landscape");
+            } catch {
+                if (
+                    document.fullscreenElement
+                    && typeof document.exitFullscreen === "function"
+                ) {
+                    await document.exitFullscreen().catch((error) => {
+                        console.warn(
+                            "Could not exit fullscreen after landscape mode failed:",
+                            error
+                        );
+                    });
+                }
+
+                orientationMessage.textContent =
+                    "Landscape mode is unavailable in this browser. Rotate your device manually, or continue in portrait.";
+                orientationAction.textContent = "Continue in portrait";
+                orientationAction.dataset.action = "continue";
+            }
+        });
+
+        window.addEventListener("orientationchange", () => {
+            document.body.classList.remove("allow-portrait");
+        });
+
         controls.addEventListener("lock", () => {
             lookCursor.style.display = "block";
         });
@@ -595,6 +1045,240 @@
         });
 
         const keys = new Set();
+        let touchLookPointer = null;
+        let touchMovePointer = null;
+        let touchMoveStartX = 0;
+        let touchMoveStartY = 0;
+        let touchMoveMoved = false;
+        const touchMovement = new THREE.Vector2();
+        let touchLookStartX = 0;
+        let touchLookStartY = 0;
+        let touchLookLastX = 0;
+        let touchLookLastY = 0;
+        let touchLookMoved = false;
+        let ignoreNextTouchClick = false;
+        let portraitTouchIdentifier = null;
+        let portraitTouchStartX = 0;
+        let portraitTouchStartY = 0;
+        let portraitTouchLastX = 0;
+        let portraitTouchLastY = 0;
+        let portraitTouchMoved = false;
+
+        function rotateCameraFromDrag(movementX, movementY) {
+            camera.rotation.order = "YXZ";
+            camera.rotation.y -= movementX * 0.004;
+            camera.rotation.x = THREE.MathUtils.clamp(
+                camera.rotation.x - movementY * 0.004,
+                -Math.PI / 2 + 0.05,
+                Math.PI / 2 - 0.05
+            );
+        }
+
+        document
+            .querySelectorAll("#mobile-navigation button")
+            .forEach((button) => {
+                const key = button.dataset.key;
+
+                button.addEventListener("pointerdown", (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    keys.add(key);
+                    button.setPointerCapture(event.pointerId);
+                });
+
+                ["pointerup", "pointercancel", "lostpointercapture"]
+                    .forEach((eventName) => {
+                        button.addEventListener(eventName, () => {
+                            keys.delete(key);
+                        });
+                    });
+            });
+
+        renderer.domElement.addEventListener("pointerdown", (event) => {
+            if (
+                !touchDevice
+                || event.pointerType !== "touch"
+                || computerViewActive
+                || cameraTransition
+                || !window.matchMedia("(orientation: landscape)").matches
+            ) {
+                return;
+            }
+
+            ignoreNextTouchClick = false;
+
+            const isLandscape = window.matchMedia(
+                "(orientation: landscape)"
+            ).matches;
+            const canvasBounds = renderer.domElement.getBoundingClientRect();
+
+            if (
+                isLandscape
+                && event.clientX < canvasBounds.left + canvasBounds.width / 2
+            ) {
+                touchMovePointer = event.pointerId;
+                touchMoveStartX = event.clientX;
+                touchMoveStartY = event.clientY;
+                touchMoveMoved = false;
+                touchMovement.set(0, 0);
+                renderer.domElement.setPointerCapture(event.pointerId);
+                return;
+            }
+
+            touchLookPointer = event.pointerId;
+            touchLookStartX = event.clientX;
+            touchLookStartY = event.clientY;
+            touchLookLastX = event.clientX;
+            touchLookLastY = event.clientY;
+            touchLookMoved = false;
+            renderer.domElement.setPointerCapture(event.pointerId);
+        });
+
+        renderer.domElement.addEventListener("pointermove", (event) => {
+            if (event.pointerId === touchMovePointer) {
+                const deltaX = event.clientX - touchMoveStartX;
+                const deltaY = event.clientY - touchMoveStartY;
+                const distance = Math.hypot(deltaX, deltaY);
+
+                touchMoveMoved = touchMoveMoved || distance > 6;
+
+                if (distance > 6) {
+                    const intensity = Math.min((distance - 6) / 66, 1);
+                    touchMovement.set(
+                        deltaX / distance * intensity,
+                        -deltaY / distance * intensity
+                    );
+                } else {
+                    touchMovement.set(0, 0);
+                }
+
+                return;
+            }
+
+            if (event.pointerId !== touchLookPointer) return;
+
+            const movementX = event.clientX - touchLookLastX;
+            const movementY = event.clientY - touchLookLastY;
+
+            touchLookMoved = touchLookMoved
+                || Math.hypot(
+                    event.clientX - touchLookStartX,
+                    event.clientY - touchLookStartY
+                ) > 6;
+
+            rotateCameraFromDrag(movementX, movementY);
+            touchLookLastX = event.clientX;
+            touchLookLastY = event.clientY;
+        });
+
+        renderer.domElement.addEventListener("touchstart", (event) => {
+            if (
+                !touchDevice
+                || !window.matchMedia("(orientation: portrait)").matches
+                || computerViewActive
+                || cameraTransition
+                || portraitTouchIdentifier !== null
+                || event.touches.length !== 1
+            ) {
+                return;
+            }
+
+            const touch = event.changedTouches[0];
+            portraitTouchIdentifier = touch.identifier;
+            portraitTouchStartX = touch.clientX;
+            portraitTouchStartY = touch.clientY;
+            portraitTouchLastX = touch.clientX;
+            portraitTouchLastY = touch.clientY;
+            portraitTouchMoved = false;
+            ignoreNextTouchClick = false;
+        }, { passive: true });
+
+        renderer.domElement.addEventListener("touchmove", (event) => {
+            if (portraitTouchIdentifier === null) return;
+
+            const touch = Array.from(event.changedTouches).find(
+                (changedTouch) =>
+                    changedTouch.identifier === portraitTouchIdentifier
+            );
+            if (!touch) return;
+
+            event.preventDefault();
+
+            const movementX = touch.clientX - portraitTouchLastX;
+            const movementY = touch.clientY - portraitTouchLastY;
+
+            portraitTouchMoved = portraitTouchMoved
+                || Math.hypot(
+                    touch.clientX - portraitTouchStartX,
+                    touch.clientY - portraitTouchStartY
+                ) > 6;
+
+            rotateCameraFromDrag(movementX, movementY);
+            portraitTouchLastX = touch.clientX;
+            portraitTouchLastY = touch.clientY;
+        }, { passive: false });
+
+        function finishPortraitTouch(event) {
+            if (
+                portraitTouchIdentifier === null
+                || !Array.from(event.changedTouches).some(
+                    (touch) =>
+                        touch.identifier === portraitTouchIdentifier
+                )
+            ) {
+                return;
+            }
+
+            if (portraitTouchMoved) {
+                ignoreNextTouchClick = true;
+                window.setTimeout(() => {
+                    ignoreNextTouchClick = false;
+                }, 500);
+            }
+
+            portraitTouchIdentifier = null;
+        }
+
+        renderer.domElement.addEventListener("touchend", finishPortraitTouch);
+        renderer.domElement.addEventListener("touchcancel", finishPortraitTouch);
+
+        function finishTouchLook(event) {
+            if (event.pointerId !== touchLookPointer) return;
+
+            if (touchLookMoved) {
+                ignoreNextTouchClick = true;
+                window.setTimeout(() => {
+                    ignoreNextTouchClick = false;
+                }, 500);
+            }
+
+            touchLookPointer = null;
+        }
+
+        renderer.domElement.addEventListener("pointerup", finishTouchLook);
+        renderer.domElement.addEventListener("pointercancel", finishTouchLook);
+
+        function finishTouchMove(event) {
+            if (event.pointerId !== touchMovePointer) return;
+
+            if (touchMoveMoved) {
+                ignoreNextTouchClick = true;
+                window.setTimeout(() => {
+                    ignoreNextTouchClick = false;
+                }, 500);
+            }
+
+            touchMovePointer = null;
+            touchMovement.set(0, 0);
+        }
+
+        renderer.domElement.addEventListener("pointerup", finishTouchMove);
+        renderer.domElement.addEventListener("pointercancel", finishTouchMove);
+
+        window.addEventListener("blur", () => keys.clear());
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) keys.clear();
+        });
 
         const movement = new THREE.Vector3();
 
@@ -1343,19 +2027,56 @@
 
         // 7. Handle window resizing
 
-        window.addEventListener("resize", function () {
+        let lastSkillLayout = null;
 
-            camera.aspect =
-                window.innerWidth / window.innerHeight;
+        function resizeOffice() {
+            const width = Math.max(1, officeCanvas.clientWidth);
+            const height = Math.max(1, officeCanvas.clientHeight);
 
+            camera.aspect = width / height;
             camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+            officeLabelRenderer.setSize(width, height);
 
-            renderer.setSize(
-                window.innerWidth,
-                window.innerHeight
-            );
+            const screenBounds = computerScreen.getBoundingClientRect();
+            const screenWidth = Math.max(1, Math.round(screenBounds.width));
+            const screenHeight = Math.max(1, Math.round(screenBounds.height));
 
-        });
+            computerRenderer.setSize(screenWidth, screenHeight, false);
+            computerCamera.aspect = screenWidth / screenHeight;
+            computerCamera.updateProjectionMatrix();
+            computerLabels.setSize(screenWidth, screenHeight);
+
+            if (screenBounds.width > 0) {
+                const compact = screenBounds.width < 480;
+                const portrait = window.matchMedia(
+                    "(orientation: portrait)"
+                ).matches;
+                const layout = portrait
+                    ? "portrait"
+                    : compact
+                        ? "compact"
+                        : "regular";
+
+                if (layout !== lastSkillLayout) {
+                    computerDisplay.setLayout({
+                        iconSize: portrait
+                            ? "clamp(2.25rem, min(10vw, 7.5vh), 3.5rem)"
+                            : compact
+                                ? 30
+                                : 24,
+                        spacing: portrait ? 6 : compact ? 4 : 5,
+                        radius: compact ? 10 : 12,
+                        zOffset: 2.25
+                    });
+                    lastSkillLayout = layout;
+                }
+            }
+        }
+
+        window.addEventListener("resize", resizeOffice);
+        window.visualViewport?.addEventListener("resize", resizeOffice);
+        resizeOffice();
 
 
         // 8. Animation loop / Camera height
@@ -1420,6 +2141,10 @@
             if (keys.has("KeyS")) movement.z -= 1;
             if (keys.has("KeyA")) movement.x -= 1;
             if (keys.has("KeyD")) movement.x += 1;
+            if (touchMovePointer !== null) {
+                movement.x += touchMovement.x;
+                movement.z += touchMovement.y;
+            }
 
             if (!computerViewActive && !cameraTransition && movement.lengthSq()) {
 
@@ -1601,20 +2326,7 @@
             camera.lookAt(screenCenter);
             computerView.style.display = "block";
             setUiCursor(true);
-            computerRenderer.setSize(
-                computerScreen.clientWidth,
-                computerScreen.clientHeight,
-                false
-            );
-
-            computerCamera.aspect = computerScreen.clientWidth / computerScreen.clientHeight;
-
-            computerCamera.updateProjectionMatrix();
-
-            computerLabels.setSize(
-                computerScreen.clientWidth,
-                computerScreen.clientHeight
-            );
+            resizeOffice();
         }
 
         function exitComputerView() {
@@ -2040,6 +2752,11 @@
         }
 
         renderer.domElement.addEventListener("click", (event) => {
+            if (ignoreNextTouchClick) {
+                ignoreNextTouchClick = false;
+                event.preventDefault();
+                return;
+            }
 
             if (
                 deskInteractables.length
@@ -2117,7 +2834,7 @@
                 // }
             }
 
-            if (!controls.isLocked) controls.lock();
+            if (!touchDevice && !controls.isLocked) controls.lock();
 
         });
 
@@ -2133,9 +2850,13 @@
 
         });
 
+        document.addEventListener("contextmenu", (event) => {
+            if (touchDevice) event.preventDefault();
+        });
+
         document.getElementById("close-desk-prompt").addEventListener("click", () => {
             deskPrompt.style.display = "none";
-            controls.lock();
+            if (!touchDevice) controls.lock();
             setUiCursor(false);
         });
 

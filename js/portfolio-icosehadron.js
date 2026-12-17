@@ -89,6 +89,9 @@ export function createPortfolioIcosahedron({
         labels.length = 0;
 
         const rowCount = Math.ceil(skills.length / skillsPerRow);
+        const iconSize = typeof skillIconSize === "number"
+            ? `${skillIconSize}px`
+            : skillIconSize;
 
         skills.forEach(([name, file], index) => {
 
@@ -98,6 +101,7 @@ export function createPortfolioIcosahedron({
 
             const element = document.createElement("div");
             element.className = labelClass;
+            element.style.touchAction = "manipulation";
 
             element.innerHTML =
                 `<img src="${iconPath}${file}" alt=""><span>${name}</span>`;
@@ -105,8 +109,8 @@ export function createPortfolioIcosahedron({
             // Change `skillIconSize` (set by setLayout.iconSize) to resize every skill icon.
             const icon = element.querySelector("img");
             if (icon) {
-                icon.style.width = `${skillIconSize}px`;
-                icon.style.height = `${skillIconSize}px`;
+                icon.style.width = iconSize;
+                icon.style.height = iconSize;
                 icon.style.maxWidth = "none";
                 icon.style.maxHeight = "none";
                 icon.style.objectFit = "contain";

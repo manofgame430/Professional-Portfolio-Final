@@ -84,6 +84,29 @@
 
     music.volume = MUSIC_VOLUME;
 
+    function updateAudioButton() {
+        const isPlaying = !music.paused;
+
+        audioButton.textContent =
+            `AUDIO: ${isPlaying ? "ON" : "OFF"}`;
+
+        audioButton.setAttribute(
+            "aria-label",
+            isPlaying
+                ? "Pause background music"
+                : "Play background music"
+        );
+
+        audioButton.setAttribute(
+            "aria-pressed",
+            String(isPlaying)
+        );
+    }
+
+    music.addEventListener("play", updateAudioButton);
+    music.addEventListener("pause", updateAudioButton);
+    updateAudioButton();
+
 
     async function startMusic() {
 
@@ -91,13 +114,7 @@
 
             await music.play();
 
-            audioButton.textContent =
-                "AUDIO: ON";
-
-            audioButton.setAttribute(
-                "aria-pressed",
-                "false"
-            );
+            updateAudioButton();
 
         } catch (error) {
 
@@ -107,10 +124,14 @@
              * a user click, this should rarely happen.
              */
 
-            console.warn(
-                "Background music could not start:",
-                error
-            );
+            if (error.name !== "AbortError") {
+                console.warn(
+                    "Background music could not start:",
+                    error
+                );
+            }
+
+            updateAudioButton();
 
         }
 
@@ -126,14 +147,7 @@
         } else {
 
             music.pause();
-
-            audioButton.textContent =
-                "AUDIO: OFF";
-
-            audioButton.setAttribute(
-                "aria-pressed",
-                "true"
-            );
+            updateAudioButton();
 
         }
 
